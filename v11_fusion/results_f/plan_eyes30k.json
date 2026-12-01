@@ -1,0 +1,27 @@
+{
+ "untrained": {
+  "final": 0.0,
+  "small_moves": 0.1279,
+  "problems": 336
+ },
+ "random": {
+  "final": 0.006,
+  "small_moves": 0.0682,
+  "problems": 336
+ },
+ "classic": {
+  "final": 0.0,
+  "small_moves": 0.0,
+  "problems": 336
+ },
+ "organism alone (its own results)": {
+  "final": 0.0238,
+  "small_moves": 0.2829,
+  "problems": 336
+ },
+ "organism, world answers each small move": {
+  "final": 1.0,
+  "small_moves": 0.4582,
+  "problems": 336
+ }
+}

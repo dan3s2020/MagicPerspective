@@ -22,6 +22,8 @@ register('symbols', lambda seed, size: SymbolWorld(seed), lambda w: make_mind('s
 register('car', lambda seed, size: CarWorld(seed, size), lambda w: make_mind('car', w), [7], [7, 9], 'Mașină pe pistă')
 register('text', lambda seed, size: TextWorld(seed, split='train' if size == 0 else 'test'), lambda w: TextMind(w), [0], [1], 'Text (corpusul Verbatim)')
 register('voter', lambda seed, size: VoterWorld(seed), lambda w: VoterMind(w), [0], [0], 'Yes/No voter')
+from .plan import PlanWorld, PlanMind
+register('plan', lambda seed, size: PlanWorld(seed, 'train' if size == 0 else 'test'), lambda w: PlanMind(w, teacher=(w.split == 'train')), [0], [1], 'Planul soluției (GSM8K)')
 import os as _os
 if _os.path.exists(_os.environ.get('FUSION_GW', '')):   # the GGUF text worlds exist only when their eye data is given (opt-in)
     register('gtext', lambda seed, size: GTextWorld(seed, 'train' if size == 0 else 'test', False), lambda w: GTextMind(w), [0], [1], 'Text GGUF (ochi deschiși)')

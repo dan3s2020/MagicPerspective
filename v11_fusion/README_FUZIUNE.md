@@ -92,3 +92,32 @@ python fusion.py --families maze2d,maze3d,dynamic,graph,sat,symbols,car,text,vot
 ```
 
 Toate rulările de mai sus au jurnalele și cifrele lor în `results_f/`. Creierele `.npz` nu sunt incluse.
+
+## Descompunerea: planul soluției ca joc de transformări (2026-12-01, seara)
+
+Lumea `plan` (`worlds/plan.py`) e problema GSM8K ca joc de transformări:
+- **starea:** numerele pe care le are organismul: ale întrebării (cu cuvintele din jurul lor ca etichete), câteva
+  constante și rezultatele lui;
+- **o mișcare:** trei jocuri mici în ordine: primul număr, operația (sau STOP), al doilea număr. Lumea calculează
+  rezultatul și îl pune în graf;
+- **forma soluției:** numerele și operațiile pe care le va folosi restul planului.
+
+**Datele:** 2 956 de probleme pentru viață, 336 noi pentru test (`gguf_prep/plans.py`: 3 779 de soluții GSM8K sunt
+jocuri închise de pași binari).
+
+Probleme noi, 30 000 de episoade:
+
+| | răspuns final corect, planificând singur | mișcări mici corecte (lumea corectează fiecare mișcare) |
+|---|---|---|
+| la întâmplare | 0.6 % | 6.8 % |
+| organismul (cuvintele din jurul numerelor) | 2.7 % | 46.6 % |
+| același organism, C=32, cu 4 organe | 2.7 % | 46.6 % |
+| + ochii SmolLM2-135M ca etichete | 2.4 % | 45.8 % |
+| + ochii Qwen2.5-0.5B ca etichete și 8 trăsături | 3.3 % (vârf 5.6 %) | 47.8 % |
+
+Chiar și pe problemele trăite, mișcările mici sunt corecte doar ~60 %. **Lipsește înțelegerea relațiilor din
+întrebare, nu capacitatea.** SmolLM nu rezolvă GSM8K nici singur, așa că nu are ce să dea. Ochii lui Qwen, citind doar
+întrebarea, ajută puțin și instabil.
+
+Pasul următor: ochii care citesc **planul scris până acum** (nu doar întrebarea), ca la lumea text, unde cuvântul
+următor ajunge la 65–72 %. Planul aduce mișcările legale și calculul exact, iar ochii aduc ce urmează.
