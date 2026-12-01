@@ -1,0 +1,99 @@
+{
+ "args": {
+  "families": "maze2d,maze3d,dynamic,graph,sat,symbols,car,text,voter",
+  "episodes": 2700,
+  "parallel": 4,
+  "seed": 8,
+  "lr": 0.003,
+  "C": 16,
+  "count": 16,
+  "save": "results_f/ch_s8.npz",
+  "out": "results_f/ch_s8.json",
+  "old": "",
+  "load": "",
+  "extra": "gtext:1200,gtextc:1200",
+  "fw": "",
+  "organs": 0,
+  "F": 20
+ },
+ "train_s": 890,
+ "gtext": {
+  "organ": 0.6656,
+  "map": 0.6523,
+  "shape": 0.2716,
+  "gold_in_candidates": 0.9166,
+  "positions": 10292
+ },
+ "gtextc": {
+  "organ": 0.41,
+  "map": 0.3783,
+  "shape": 0.1225,
+  "gold_in_candidates": 0.8723,
+  "positions": 10292
+ },
+ "old": {
+  "maze2d": {
+   "solved": 1.0,
+   "bce0": 0.47750014811754227,
+   "ratio": 2.0085359085359085,
+   "ucorr": 0.5682259625848886,
+   "accuracy": null
+  },
+  "maze3d": {
+   "solved": 1.0,
+   "bce0": 0.17393213044852018,
+   "ratio": 2.576339285714286,
+   "ucorr": 0.4893358933910682,
+   "accuracy": null
+  },
+  "dynamic": {
+   "solved": 1.0,
+   "bce0": 0.49100413359701633,
+   "ratio": 3.223096348096348,
+   "ucorr": 0.4161880396263409,
+   "accuracy": null
+  },
+  "graph": {
+   "solved": 0.625,
+   "bce0": 0.2211338458582759,
+   "ratio": 1.8666666666666667,
+   "ucorr": 0.6624378903427292,
+   "accuracy": null
+  },
+  "sat": {
+   "solved": 0.6875,
+   "bce0": 0.23412912711501122,
+   "ratio": 4.636363636363637,
+   "ucorr": 0.5803367623567844,
+   "accuracy": null
+  },
+  "symbols": {
+   "solved": 0.375,
+   "bce0": 0.562869637273252,
+   "ratio": 1.0,
+   "ucorr": 0.6057422761983914,
+   "accuracy": null
+  },
+  "car": {
+   "solved": 0.0,
+   "bce0": 0.08741419529542327,
+   "ratio": null,
+   "ucorr": 0.44613949066549363,
+   "accuracy": null
+  },
+  "text": {
+   "solved": 1.0,
+   "bce0": 0.201109129935503,
+   "ratio": 1.0,
+   "ucorr": 0.6166857209464683,
+   "accuracy": 0.2708333333333333
+  },
+  "voter": {
+   "solved": 0.375,
+   "bce0": 0.5333000924438238,
+   "ratio": 1.175,
+   "ucorr": 0.8963959075873658,
+   "accuracy": null
+  }
+ }
+}

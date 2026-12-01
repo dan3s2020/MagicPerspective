@@ -1,0 +1,94 @@
+# V11 + GGUF: fuziunea (2026-12-01)
+
+Organismul din MagicPerspective V11 e o singură rețea abstractă, cu o regulă locală învățată, care trăiește mai multe
+lumi: labirinturi 2D, 3D și cu uși, graf de stări, 3-SAT, simboluri, mașină, text pe caractere, voter. Aici primește
+**textul citit de un GGUF ca lume nouă**, construită ca joc de același fel. Metoda vine din Braivour (`organism_app/eyes_life.py`):
+
+- **GGUF-ul nu scrie niciodată.** Doar citește întrebarea și ce s-a scris, și dă starea lui la o adâncime (ochii).
+  Hărțile ochilor, podul (care învață să vadă ca GGUF-ul din ochii organismului) și ochii proprii sunt învățate pe un set
+  de texte separat. V11 nu vede niciodată acel set.
+- **Lumea `gtext` / `gtextc`** (`worlds/gguftext.py`):
+  - **nodurile** sunt cuvintele candidate: ce pun sus ochii, podul și ochii proprii, plus cuvintele din întrebare;
+  - **fiecare cuvânt e un nod-etichetă al grafului persistent** („word: apples”), născut cu un vector aleatoriu și
+    învățat. Cuvintele trăiesc în spațiul organismului, nu în al vreunui GGUF;
+  - **trăsăturile** sunt dovezile vederilor: ce văd ochii GGUF, podul și ochii proprii, cât de sus e cuvântul la
+    fiecare, dacă e în întrebare, cât de recent a apărut, dacă e cifră;
+  - **forma soluției** sunt cuvintele pe care le va conține restul răspunsului;
+  - **q** e cuvântul următor;
+  - `gtextc` e cu **ochii închiși**: fără nicio trăsătură a GGUF-ului și fără cuvintele aduse doar de ochii lui.
+- **Organe care se formează singure** (`engine/organs.py`): regula locală devine M reguli. Fiecare nod le amestecă
+  printr-o poartă învățată din etichetele lui (ce este). Gradienți exacți, scriși de mână, verificați numeric
+  (`tests/gradcheck_organs.py`: eroare relativă 0.0 în float64).
+- **Canale de simțuri** (`GW_XOFF=10`, `--F 20`): textul își are trăsăturile pe coloanele lui, nu pe cele pe care
+  celelalte lumi le folosesc pentru altceva.
+
+## Cifre măsurate
+
+**Datele:** GSM8K, SmolLM2-135M ca ochi. 600 de texte pentru hărțile ochilor, 2000 pentru viața V11, iar **100 de
+probleme noi** pentru test (10 292 de cuvinte), nevăzute de nimic.
+
+**Cuvântul următor pe problemele noi, fiecare vedere singură:** ochi deschiși 65.2%, ochi închiși (pod) 37.8%.
+
+**V11 doar pe lumea de text** (specialist, ochi închiși): 41.9% (1 200 de episoade), 44.5% (6 000), **45.2%**
+(12 000, C=32). Cu ochii deschiși: 68.1% (1 200).
+
+**Un singur creier pentru toate cele 11 lumi.** Lumile vechi au câte 300 de episoade; lumile text au 300 în prima
+coloană și câte 1 200 în rest. Procente rezolvate pe lumi nevăzute (16 pe lume), semințele 7 / 8:
+
+| lumea | doar cele 9 lumi | + text, nimic schimbat (s7) | + text, organe | + text, canale | **+ text, canale + organe** |
+|---|---|---|---|---|---|
+| 3-SAT | 100 / 100 | 100 (300 text), **0** (6 000 text) | 94 / 81 | 100 / 69 | **100 / 100** |
+| labirint 2D / 3D / uși | 100 / 100 / 100 | 100 / 100 / 100 | 100 / 94–100 / 100 | 100 / 100 / 100 | 94–100 / 100 / 100 |
+| graf | 81 / 88 | 75 | 88 / 75 | 88 / 62 | 69 / 56 |
+| simboluri | 50 / 56 | 44 | 44 / 38 | 50 / 38 | 31 / 44 |
+| mașină | 56 / 0 | 56 | 6 / 44 | 38 / 0 | 0 / 56 |
+| voter | 62 / 62 | 38 | 62 / 62 | 62 / 38 | 62 / 56 |
+| text pe caractere (acuratețe) | 25 / 22 | 25 | 30 / 28 | 28 / 27 | 28 / 29 |
+| **GGUF, ochi deschiși** (hartă 65.2) | – | 60.5 | 66.9 / 67.4 | 68.1 / 66.6 | 66.9 / 67.3 |
+| **GGUF, ochi închiși** (hartă 37.8) | – | 39.4 | 40.3 / 41.8 | 41.6 / 41.0 | 40.8 / 41.3 |
+
+Cu organe, fără text (s7): SAT 100, graf 81, **mașină 88**, text pe caractere 30.
+
+Cu canale + 6 organe + 4 000 de episoade pe fiecare lume text (s7): SAT 100, graf 88, ochi deschiși 67.4%, ochi
+închiși 41.8%.
+
+**Ce arată:**
+- **Interferența a avut o cauză de design.** Textul folosea aceleași canale de simțuri ca restul și le suprascria.
+  Cu mult text pe canale comune, SAT a căzut la 0%. Cu canalele lui proprii plus organe, SAT rămâne 100% pe ambele
+  semințe, labirinturile rămân la ~100%, iar textul GGUF trece de fiecare hartă luată singură (+2 puncte cu ochii
+  deschiși, +3–4 cu ochii închiși).
+- **Organele s-au împărțit singure** (porțile medii, `org_s7`):
+  - un organ comun pentru labirinturi, graf și mașină;
+  - un organ aproape propriu pentru textul pe caractere;
+  - voter-ul și SAT au amestecul lor;
+  - textul GGUF își face propriul amestec.
+- **Mașina și simbolurile variază foarte mult** de la o sămânță la alta, chiar fără text (mașina are 56% și 0% în
+  același experiment). La 16 lumi de test, diferențe de 1–3 lumi sunt zgomot.
+
+**Ce nu e rezolvat:**
+1. **Graful scade** în toate variantele cu text pe canale + organe: 69 / 56 față de 81 / 88.
+2. **Scrisul singur**, cu ochii închiși și mișcarea aritmetică (`gguf_prep/freerun.py`): 0 / 100 soluții întregi, și
+   pentru hartă, și pentru V11. V11 scrie mai aproape de întrebare („Natal … May … clips”), dar 41% pe cuvânt nu
+   ajunge pentru o soluție întreagă.
+3. **Ochii închiși** folosesc încă locurile cuvintelor văzute de primul GGUF ca simț, adică pentru pod. Identitatea
+   cuvintelor e a organismului (nodurile V11), dar simțul nu încă.
+
+## Rulare
+
+Datele ochilor (au nevoie de `organism_app` din Braivour, de llama.cpp și de un GGUF). Căile din scripturi sunt cele din
+spațiul meu de lucru, deci schimbă-le:
+
+```
+python gguf_prep/prep2.py <model.gguf> gw2.npz        # scrie gw2.pkl
+python gguf_prep/cq.py <model.gguf> gw2.pkl
+```
+
+Viața și măsurarea:
+
+```
+set FUSION_GW=...\gw2.pkl
+set GW_XOFF=10
+python fusion.py --families maze2d,maze3d,dynamic,graph,sat,symbols,car,text,voter --extra gtext:1200,gtextc:1200 --episodes 2700 --parallel 4 --seed 7 --F 20 --organs 4 --save results_f/orgch_s7.npz --out results_f/orgch_s7.json
+```
+
+Toate rulările de mai sus au jurnalele și cifrele lor în `results_f/`. Creierele `.npz` nu sunt incluse.

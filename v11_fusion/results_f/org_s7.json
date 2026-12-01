@@ -1,0 +1,98 @@
+{
+ "args": {
+  "families": "maze2d,maze3d,dynamic,graph,sat,symbols,car,text,voter",
+  "episodes": 2700,
+  "parallel": 4,
+  "seed": 7,
+  "lr": 0.003,
+  "C": 16,
+  "count": 16,
+  "save": "results_f/org_s7.npz",
+  "out": "results_f/org_s7.json",
+  "old": "",
+  "load": "",
+  "extra": "gtext:1200,gtextc:1200",
+  "fw": "",
+  "organs": 4
+ },
+ "train_s": 867,
+ "gtext": {
+  "organ": 0.6692,
+  "map": 0.6523,
+  "shape": 0.1829,
+  "gold_in_candidates": 0.9166,
+  "positions": 10292
+ },
+ "gtextc": {
+  "organ": 0.4025,
+  "map": 0.3783,
+  "shape": 0.1229,
+  "gold_in_candidates": 0.8723,
+  "positions": 10292
+ },
+ "old": {
+  "maze2d": {
+   "solved": 1.0,
+   "bce0": 0.465729046612978,
+   "ratio": 1.6815177877677878,
+   "ucorr": 0.5663026958463286,
+   "accuracy": null
+  },
+  "maze3d": {
+   "solved": 0.9375,
+   "bce0": 0.16773716686293483,
+   "ratio": 1.6952458652458653,
+   "ucorr": 0.6041776801491201,
+   "accuracy": null
+  },
+  "dynamic": {
+   "solved": 1.0,
+   "bce0": 0.46102131716907024,
+   "ratio": 1.3647727272727272,
+   "ucorr": 0.5166108203707493,
+   "accuracy": null
+  },
+  "graph": {
+   "solved": 0.875,
+   "bce0": 0.23934913612902164,
+   "ratio": 1.6190476190476188,
+   "ucorr": 0.601582358123572,
+   "accuracy": null
+  },
+  "sat": {
+   "solved": 0.9375,
+   "bce0": 0.23306998331099749,
+   "ratio": 1.5,
+   "ucorr": 0.7160818204574214,
+   "accuracy": null
+  },
+  "symbols": {
+   "solved": 0.4375,
+   "bce0": 0.5057627409696579,
+   "ratio": 1.0571428571428572,
+   "ucorr": 0.769029083793231,
+   "accuracy": null
+  },
+  "car": {
+   "solved": 0.0625,
+   "bce0": 0.08146836468949914,
+   "ratio": 1.2,
+   "ucorr": 0.4594807551330429,
+   "accuracy": null
+  },
+  "text": {
+   "solved": 1.0,
+   "bce0": 0.2180722993798554,
+   "ratio": 1.0,
+   "ucorr": 0.5644123310330682,
+   "accuracy": 0.3020833333333333
+  },
+  "voter": {
+   "solved": 0.625,
+   "bce0": 0.5328936893492937,
+   "ratio": 0.7916666666666666,
+   "ucorr": 0.8150162246667189,
+   "accuracy": null
+  }
+ }
+}

@@ -1,0 +1,99 @@
+{
+ "args": {
+  "families": "maze2d,maze3d,dynamic,graph,sat,symbols,car,text,voter",
+  "episodes": 2700,
+  "parallel": 4,
+  "seed": 8,
+  "lr": 0.003,
+  "C": 16,
+  "count": 16,
+  "save": "results_f/orgch_s8.npz",
+  "out": "results_f/orgch_s8.json",
+  "old": "",
+  "load": "",
+  "extra": "gtext:1200,gtextc:1200",
+  "fw": "",
+  "organs": 4,
+  "F": 20
+ },
+ "train_s": 793,
+ "gtext": {
+  "organ": 0.6733,
+  "map": 0.6523,
+  "shape": 0.2076,
+  "gold_in_candidates": 0.9166,
+  "positions": 10292
+ },
+ "gtextc": {
+  "organ": 0.4126,
+  "map": 0.3783,
+  "shape": 0.1119,
+  "gold_in_candidates": 0.8723,
+  "positions": 10292
+ },
+ "old": {
+  "maze2d": {
+   "solved": 0.9375,
+   "bce0": 0.4938612189143896,
+   "ratio": 1.486879046879047,
+   "ucorr": 0.5063148110267126,
+   "accuracy": null
+  },
+  "maze3d": {
+   "solved": 1.0,
+   "bce0": 0.18192514032125473,
+   "ratio": 1.907159507159507,
+   "ucorr": 0.48539491148092034,
+   "accuracy": null
+  },
+  "dynamic": {
+   "solved": 1.0,
+   "bce0": 0.4760442804545164,
+   "ratio": 1.611567599067599,
+   "ucorr": 0.47785214027584144,
+   "accuracy": null
+  },
+  "graph": {
+   "solved": 0.5625,
+   "bce0": 0.20295962365344167,
+   "ratio": 1.3333333333333333,
+   "ucorr": 0.6065427507161233,
+   "accuracy": null
+  },
+  "sat": {
+   "solved": 1.0,
+   "bce0": 0.26392060238868,
+   "ratio": 1.6927083333333335,
+   "ucorr": 0.559485479710399,
+   "accuracy": null
+  },
+  "symbols": {
+   "solved": 0.4375,
+   "bce0": 0.7697367891669273,
+   "ratio": 1.0357142857142858,
+   "ucorr": 0.6218513884885881,
+   "accuracy": null
+  },
+  "car": {
+   "solved": 0.5625,
+   "bce0": 0.08277430245652795,
+   "ratio": 3.7981481481481487,
+   "ucorr": 0.5070399898978777,
+   "accuracy": null
+  },
+  "text": {
+   "solved": 1.0,
+   "bce0": 0.1989826993085444,
+   "ratio": 1.0,
+   "ucorr": 0.6148407288904816,
+   "accuracy": 0.29166666666666663
+  },
+  "voter": {
+   "solved": 0.5625,
+   "bce0": 0.5958155617117882,
+   "ratio": 0.9462962962962964,
+   "ucorr": 0.6212778959562059,
+   "accuracy": null
+  }
+ }
+}

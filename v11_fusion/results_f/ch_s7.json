@@ -1,0 +1,99 @@
+{
+ "args": {
+  "families": "maze2d,maze3d,dynamic,graph,sat,symbols,car,text,voter",
+  "episodes": 2700,
+  "parallel": 4,
+  "seed": 7,
+  "lr": 0.003,
+  "C": 16,
+  "count": 16,
+  "save": "results_f/ch_s7.npz",
+  "out": "results_f/ch_s7.json",
+  "old": "",
+  "load": "",
+  "extra": "gtext:1200,gtextc:1200",
+  "fw": "",
+  "organs": 0,
+  "F": 20
+ },
+ "train_s": 678,
+ "gtext": {
+  "organ": 0.6807,
+  "map": 0.6523,
+  "shape": 0.3128,
+  "gold_in_candidates": 0.9166,
+  "positions": 10292
+ },
+ "gtextc": {
+  "organ": 0.4161,
+  "map": 0.3783,
+  "shape": 0.0924,
+  "gold_in_candidates": 0.8723,
+  "positions": 10292
+ },
+ "old": {
+  "maze2d": {
+   "solved": 1.0,
+   "bce0": 0.4614791413769126,
+   "ratio": 1.4318570318570318,
+   "ucorr": 0.4725021087544983,
+   "accuracy": null
+  },
+  "maze3d": {
+   "solved": 1.0,
+   "bce0": 0.16648985911160707,
+   "ratio": 1.7623792873792874,
+   "ucorr": 0.6552205810463634,
+   "accuracy": null
+  },
+  "dynamic": {
+   "solved": 1.0,
+   "bce0": 0.46414522640407085,
+   "ratio": 1.7583721833721835,
+   "ucorr": 0.4134117689247525,
+   "accuracy": null
+  },
+  "graph": {
+   "solved": 0.875,
+   "bce0": 0.24990859208628535,
+   "ratio": 1.863095238095238,
+   "ucorr": 0.8101498172532201,
+   "accuracy": null
+  },
+  "sat": {
+   "solved": 1.0,
+   "bce0": 0.2507283864542842,
+   "ratio": 1.6458333333333335,
+   "ucorr": 0.8123167683776649,
+   "accuracy": null
+  },
+  "symbols": {
+   "solved": 0.5,
+   "bce0": 0.516111159697175,
+   "ratio": 1.03125,
+   "ucorr": 0.6785449151254905,
+   "accuracy": null
+  },
+  "car": {
+   "solved": 0.375,
+   "bce0": 0.08139359997585416,
+   "ratio": 2.25,
+   "ucorr": 0.6432408852319988,
+   "accuracy": null
+  },
+  "text": {
+   "solved": 1.0,
+   "bce0": 0.22676205728203058,
+   "ratio": 1.0,
+   "ucorr": 0.6414015384131917,
+   "accuracy": 0.28125
+  },
+  "voter": {
+   "solved": 0.625,
+   "bce0": 0.5215898025780916,
+   "ratio": 1.9783333333333335,
+   "ucorr": 0.7795150842375255,
+   "accuracy": null
+  }
+ }
+}

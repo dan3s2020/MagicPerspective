@@ -1,0 +1,85 @@
+{
+ "args": {
+  "families": "maze2d,maze3d,dynamic,graph,sat,symbols,car,text,voter",
+  "episodes": 2700,
+  "parallel": 4,
+  "seed": 7,
+  "lr": 0.003,
+  "C": 16,
+  "count": 16,
+  "save": "",
+  "out": "results_f/org9_s7.json",
+  "old": "",
+  "load": "",
+  "extra": "",
+  "fw": "",
+  "organs": 4,
+  "F": 10
+ },
+ "train_s": 738,
+ "old": {
+  "maze2d": {
+   "solved": 1.0,
+   "bce0": 0.44287510588765144,
+   "ratio": 1.5456012737262737,
+   "ucorr": 0.5641348299661122,
+   "accuracy": null
+  },
+  "maze3d": {
+   "solved": 1.0,
+   "bce0": 0.15745319239795208,
+   "ratio": 1.7706324925074926,
+   "ucorr": 0.6000767065346314,
+   "accuracy": null
+  },
+  "dynamic": {
+   "solved": 0.9375,
+   "bce0": 0.4160214886069298,
+   "ratio": 1.941165501165501,
+   "ucorr": 0.5763473072589183,
+   "accuracy": null
+  },
+  "graph": {
+   "solved": 0.8125,
+   "bce0": 0.2111664479598403,
+   "ratio": 1.192307692307692,
+   "ucorr": 0.665952799518005,
+   "accuracy": null
+  },
+  "sat": {
+   "solved": 1.0,
+   "bce0": 0.23085858207195997,
+   "ratio": 1.5625,
+   "ucorr": 0.668703240578947,
+   "accuracy": null
+  },
+  "symbols": {
+   "solved": 0.3125,
+   "bce0": 0.5652381498366594,
+   "ratio": 1.05,
+   "ucorr": 0.6062761878988223,
+   "accuracy": null
+  },
+  "car": {
+   "solved": 0.875,
+   "bce0": 0.08126304973848164,
+   "ratio": 4.146768707482993,
+   "ucorr": 0.5477268790171803,
+   "accuracy": null
+  },
+  "text": {
+   "solved": 1.0,
+   "bce0": 0.20072394981980324,
+   "ratio": 1.0,
+   "ucorr": 0.6303369731413511,
+   "accuracy": 0.3020833333333333
+  },
+  "voter": {
+   "solved": 0.625,
+   "bce0": 0.5419581029564142,
+   "ratio": 1.2816666666666667,
+   "ucorr": 0.8199365616586332,
+   "accuracy": null
+  }
+ }
+}

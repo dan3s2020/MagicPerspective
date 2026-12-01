@@ -1,0 +1,23 @@
+{
+ "args": {
+  "families": "gtextc",
+  "episodes": 1200,
+  "parallel": 16,
+  "seed": 7,
+  "lr": 0.003,
+  "C": 16,
+  "count": 16,
+  "save": "results_f/gtextc.npz",
+  "out": "results_f/gtextc.json",
+  "old": "",
+  "load": ""
+ },
+ "train_s": 18,
+ "gtextc": {
+  "organ": 0.4191,
+  "map": 0.385,
+  "shape": 0.1421,
+  "gold_in_candidates": 0.877,
+  "positions": 10292
+ }
+}

@@ -1,0 +1,45 @@
+{
+  "schema": "magicperspective.user-intent.change-contract.v1",
+  "regression_guard": "MP-REG-2026-11-06-001",
+  "contract_id": "2026-12-01-V11-GGUF-FUSION",
+  "mode": "ISOLATED_OPT_IN_EXPERIMENT",
+  "source": {
+    "path": "verbatim/2026-12-01-USER-V11-GGUF-FUSION-VERBATIM.md",
+    "exact_user_quote": "Problema cu textul si gguf-urile era \" cum cream jocul astfel încât organismul să învețe gguf si text la fel de bine cum învață si labirinte ,3-sat etc ?\" . Deci nu trebuie să renunti la nimic , trebuie doar sa termini fuziunea"
+  },
+  "original_baseline": {
+    "source_path": "v11/engine/portal.py, v11/engine/life.py, v11/worlds/",
+    "algorithm": "V11 abstract network: persistent label-node graph + one learned local rule, shape organ (p, U, q)",
+    "reuse_without_substitution": true,
+    "preserve_user_definitions": true
+  },
+  "changed_code_paths": [
+    "v11_fusion/ (a copy of v11; v11/ itself is untouched)",
+    "v11_fusion/worlds/gguftext.py (new world)",
+    "v11_fusion/engine/organs.py (opt-in OrganBrain, --organs M)",
+    "v11_fusion/engine/life.py (FAMILY_W, default empty = unchanged behaviour)",
+    "v11_fusion/fusion.py, v11_fusion/gguf_prep/"
+  ],
+  "added_mechanisms": [
+    "GGUF text as a V11 world: candidate words as label nodes, GGUF eyes / bridge / own sight as node features, shape = words of the rest of the answer",
+    "own sensory channels for the text world (GW_XOFF, --F)",
+    "organs that form by themselves: M local rules mixed by a gate learned from the node's label vectors"
+  ],
+  "additional_user_authorization_quote": "trebuie doar sa termini fuziunea ,si asta o obtii prin a face încercări până obtii rezultatele corecte si fuziunea corectă",
+  "authorize_original_algorithm_replacement_quote": null,
+  "acceptance_tests": [
+    "v11_fusion/tests/test_v11.py",
+    "v11_fusion/tests/gradcheck.py",
+    "v11_fusion/tests/gradcheck_organs.py"
+  ],
+  "actual_observed_results": "CPU, 2 cores, numpy. See v11_fusion/README_FUZIUNE.md and results_f/: with own channels + 4 organs, 3-SAT 100/100 (seeds 7/8), mazes ~100, GGUF next word on 100 never-lived problems 66.9/67.3 eyes open (map alone 65.2) and 40.8/41.3 eyes closed (map 37.8); graph drops 69/56 vs 81/88; free writing of whole solutions 0/100.",
+  "limitations": [
+    "Graph world still loses with text in the same brain",
+    "Whole solutions written alone: 0/100",
+    "16 test worlds per family: car / symbols vary strongly between seeds",
+    "CUDA path not run here",
+    "Full historical Verbatim is incomplete"
+  ],
+  "verification_status": "PARTIAL",
+  "full_verbatim_gate": "BLOCKED"
+}

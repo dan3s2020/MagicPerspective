@@ -1,0 +1,95 @@
+{
+ "args": {
+  "families": "maze2d,maze3d,dynamic,graph,sat,symbols,car,text,voter,gtext,gtextc",
+  "episodes": 3300,
+  "parallel": 4,
+  "seed": 7,
+  "lr": 0.003,
+  "C": 16,
+  "count": 16,
+  "save": "results_f/poly11.npz",
+  "out": "results_f/poly11.json",
+  "old": "",
+  "load": ""
+ },
+ "train_s": 713,
+ "gtext": {
+  "organ": 0.6047,
+  "map": 0.6525,
+  "shape": 0.0858,
+  "gold_in_candidates": 0.9193,
+  "positions": 10292
+ },
+ "gtextc": {
+  "organ": 0.3943,
+  "map": 0.385,
+  "shape": 0.0465,
+  "gold_in_candidates": 0.877,
+  "positions": 10292
+ },
+ "old": {
+  "maze2d": {
+   "solved": 1.0,
+   "bce0": 0.4903625827282667,
+   "ratio": 1.8114406426906426,
+   "ucorr": 0.4763163862450694,
+   "accuracy": null
+  },
+  "maze3d": {
+   "solved": 1.0,
+   "bce0": 0.18677825666964054,
+   "ratio": 2.3104031385281387,
+   "ucorr": 0.4452675014486449,
+   "accuracy": null
+  },
+  "dynamic": {
+   "solved": 1.0,
+   "bce0": 0.4549191351979971,
+   "ratio": 1.4578379953379954,
+   "ucorr": 0.45024669430550146,
+   "accuracy": null
+  },
+  "graph": {
+   "solved": 0.75,
+   "bce0": 0.19414462661370635,
+   "ratio": 1.6597222222222223,
+   "ucorr": 0.6703857338350931,
+   "accuracy": null
+  },
+  "sat": {
+   "solved": 1.0,
+   "bce0": 0.2332811327651143,
+   "ratio": 1.875,
+   "ucorr": 0.6168079310423602,
+   "accuracy": null
+  },
+  "symbols": {
+   "solved": 0.4375,
+   "bce0": 0.5810860749334097,
+   "ratio": 1.0,
+   "ucorr": 0.6573163671453961,
+   "accuracy": null
+  },
+  "car": {
+   "solved": 0.5625,
+   "bce0": 0.08210386685095727,
+   "ratio": 2.092592592592593,
+   "ucorr": 0.4536685593439187,
+   "accuracy": null
+  },
+  "text": {
+   "solved": 1.0,
+   "bce0": 0.1838357849046588,
+   "ratio": 1.0,
+   "ucorr": 0.6853438059762561,
+   "accuracy": 0.25
+  },
+  "voter": {
+   "solved": 0.375,
+   "bce0": 0.5756666194647551,
+   "ratio": 1.9583333333333333,
+   "ucorr": 0.9106117396100343,
+   "accuracy": null
+  }
+ }
+}
