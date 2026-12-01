@@ -121,3 +121,34 @@ Chiar și pe problemele trăite, mișcările mici sunt corecte doar ~60 %. **Lip
 
 Pasul următor: ochii care citesc **planul scris până acum** (nu doar întrebarea), ca la lumea text, unde cuvântul
 următor ajunge la 65–72 %. Planul aduce mișcările legale și calculul exact, iar ochii aduc ce urmează.
+
+## Ochi care știu: Qwen 0.5B, probleme de 1–2 pași (2026-12-01, noaptea)
+
+**Ce știe fiecare GGUF singur** (few-shot, greedy, 100 de probleme noi de 1–2 pași, `gguf_prep/donor_cap.py`):
+- SmolLM2-135M: 1/100;
+- Qwen2.5-0.5B: 44/100.
+
+Până acum organismul învățase de la ochi care nu știau. Datele noi: 500 de texte pentru hărțile ochilor, 900 pentru viața
+V11, 100 de probleme noi de 1–2 pași (`gguf_prep/prep3.py`, ochii Qwen la adâncimea 20/24).
+
+**Cuvântul următor pe problemele noi** (lumea corectează fiecare cuvânt):
+
+| vederea | harta singură | V11 alegând (12 000 de episoade) |
+|---|---|---|
+| ochi deschiși | 71.0 % | **76.1 %** |
+| ochi închiși | 38.9 % | **45.5 %** |
+
+**Scris singur, cu mișcarea aritmetică** (`gguf_prep/freerun2.py`). GGUF-ul doar citește întrebarea și ce a scris
+organismul; nu scrie nimic. Măsura e răspunsul final corect:
+
+| | răspuns final corect |
+|---|---|
+| ochi deschiși, harta singură | 1/50 |
+| **ochi deschiși, V11 alegând** | **8/50 (16 %)** |
+| ochi închiși, harta / V11 | 0/100 / 0/100 |
+| Qwen singur, scriind el (referință) | 44/100 |
+
+**Prima oară când organismul, scriind singur, rezolvă probleme noi:** 16 % cu ochii deschiși, față de 2 % pentru harta
+fără V11. Formularea diferă de soluția de referință, deci soluții întregi identice: 0.
+
+Cu ochii închiși, tot 0.
