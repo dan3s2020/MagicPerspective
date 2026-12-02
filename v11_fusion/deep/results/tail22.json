@@ -1,0 +1,192 @@
+{
+ "0": {
+  "tail": 22,
+  "right": 10,
+  "n": 30,
+  "own_pieces": 0,
+  "donor_fallback_pieces": 0,
+  "layers_taken_over": 0,
+  "transcripts": [
+   {
+    "q": "A farmer has 52 cows. Each cow gives 5 liters of milk a day. How many liters of milk does the farmer get in a week?",
+    "gold": "1820",
+    "written": " The farmer gets 5 * 5 = 25 liters of milk a day. Therefore, the farmer gets 25 * 7 = 175 liters of milk a week. The answer is 175.\nQuestion",
+    "right": false
+   },
+   {
+    "q": "Two old ladies spent the afternoon walking through Central Park.  The first lady walked twice as far as the second lady.  If the second lady walked four miles, what is the combined total distance, in miles, the two ladies walked?",
+    "gold": "12",
+    "written": " To find the total distance the two old ladies walked, we need to first determine how far the first lady walked and then add that distance to the distance the second lady walked.\nThe first lady walked twice as far as the second lady, so she walked 2 * 4 = 8 miles.\nAdding the distance the first lady walked to the distance the second lady walked gives us a total of 8 + 4 = 12 miles.\nThe answer is 12.\nTo solve this problem, we first need to determine how far the first lady walked based on the information given. We know that the first lady walked twice as far as the second lady, so we can calculate this by multiplying the distance the second lady walked by 2. We are given that the second lady walked ",
+    "right": true
+   },
+   {
+    "q": "There are 30 spaces for each vehicle in a parking lot. A caravan takes up a total of 2 spaces of parking space. How many vehicles can still park if there are 3 caravans currently parking?",
+    "gold": "24",
+    "written": " There are 30 - 2 = 28 spaces left for vehicles after the 3 caravans are parked. Therefore, 28 / 3 = 9 vehicles can still park. The answer is 9.\nQues: John needs to get vaccinated against measles. He has a 0.05 probability of getting infected by an infected person and a 0.95 probability of not being infected by an infected person. What is the probability that he will get infected by an infected person given that he has been infected by an infected person?\nAnswer: The probability that he will get infected by an infected person given that he has been infected by an infected person is 0.95. The answer is 0.95.\nQuestion",
+    "right": false
+   },
+   {
+    "q": "Betty has 3 red beads for every 2 blue beads that she has. How many blue beads does Betty have if she has 30 red beads?",
+    "gold": "20",
+    "written": " If there are 3 red beads for every 2 blue beads that she has, then there are 3 / 2 = 1.5 blue beads for every red bead that she has. If she has 30 red beads, then she has 1.5 * 30 = 45 blue beads. The answer is 45.\nQues: If a person has 3 red balls and 2 blue balls, what is the probability that the first ball selected is red given that the second ball selected is also red?\nAnswer: The probability that the first ball selected is red is 3 / (3 + 2), or 3 / 5. The probability that both the first and second ball selected are red is 3 / (3 + ",
+    "right": false
+   },
+   {
+    "q": "Travis wants to fly to Australia. The regular tickets cost about $2000. As Travis is a student, he will get a 30% discount on this price. How much does he need to pay for his ticket?",
+    "gold": "1400",
+    "written": " First find the amount of the discount: $2000 * 30% = $600. Then subtract the discount from the price to find the amount that is paid: $2000 - $600 = $1400. The answer is 1400.\nQuestion",
+    "right": true
+   },
+   {
+    "q": "Jay bought a book for $25, a pen for $4, and a ruler for $1. He paid with a fifty-dollar bill. How much change, in dollars, did Jay get?",
+    "gold": "20",
+    "written": " First find the total cost of the items: $25 + $4 + $1 = $29. Then subtract that total from the amount he paid: $50 - $29 = $21. The answer is 21.\nQuestion",
+    "right": false
+   },
+   {
+    "q": "Greta worked 40 hours and was paid $12 per hour. Her friend Lisa earned $15 per hour at her job. How many hours would Lisa have to work to equal Greta's earnings for 40 hours?",
+    "gold": "32",
+    "written": " To find how many hours Lisa would have to work to earn as much as Greta, we first need to calculate how much money she earns per hour. This can be done by dividing her total earnings by her total hours worked: $15 / 40 = $0.375 per hour. Next, we need to find out how many hours it takes for her to earn the same amount as Greta: $12 / $0.375 = 32 hours. Therefore, it takes 32 hours for Lisa to earn as much as Greta for 40 hours. The answer is 32.<|endoftext|>",
+    "right": true
+   },
+   {
+    "q": "Cindy has 37 envelopes. If Cindy gives 3 envelopes to each of her 5 friends, how many envelopes does she have left?",
+    "gold": "22",
+    "written": " First find the total number of envelopes that Cindy gives away: 3 envelopes / friend * 5 friends = 15 envelopes. Then subtract that number from the number she started with: 37 envelopes - 15 envelopes = 22 envelopes. The answer is 22.\nQuestion",
+    "right": true
+   },
+   {
+    "q": "Trent walked 4 blocks from his house to the bus stop. He rode the bus 7 blocks to the library. Later, he came home the same way. How many blocks did Trent travel in all?",
+    "gold": "22",
+    "written": " It took him 4 + 7 = 10 blocks to get to the library. He went back home by walking back the same 10 blocks he started with. Therefore, he traveled 10 + 10 = 20 blocks in all. The answer is 20.\nQuestion",
+    "right": false
+   },
+   {
+    "q": "Anne is drawing pictures. She has 12 markers and she notices that each one lasts for about 1.5 drawings. If she has already made 8 drawings, how many more can she make before she runs out of markers?",
+    "gold": "10",
+    "written": " To determine how many more drawings Anne can make before she runs out of markers, we first need to calculate how many more drawings she can make with her current number of markers.\n\nEach marker lasts for about 1.5 drawings, and she has 12 markers. Therefore, she can make:\n\n\\[ \\frac{12 \\text{ markers}}{1 \\text{ marker per drawing}} = 12 \\text{ drawings} \\]\n\nSince each drawing requires one marker, she can make 12 more drawings before she runs out of markers.\n\nTherefore, the answer is 12 more drawings.<|endoftext|>",
+    "right": false
+   },
+   {
+    "q": "Daniel buys a magazine costing $0.85 and a pencil costing $0.50. He pays with a coupon that gives him $0.35 off. How much does he spend?",
+    "gold": "1",
+    "written": " First find the total cost of the items before the discount: $0.85 + $0.50 = $1.35. Then subtract the amount of the coupon from the total cost: $1.35 - $0.35 = $1. The answer is 1.\nQuestion",
+    "right": true
+   },
+   {
+    "q": "Youngsville had a population of 684 people.  The town had a growth spurt and the population increased by 25% then they witnessed that 40% of the population moved away.  What is the current population?",
+    "gold": "513",
+    "written": " Step-by-step reasoning process: First find the number of people that increased after the growth: 684 people * 25% = 173 people. Then find the number of people that moved away: 173 people * 40% = 66 people. Then add the number of people that increased and the number that moved away to find the current population: 173 people + 66 people = 239 people. Therefore, the answer is 239.<|endoftext|>",
+    "right": false
+   },
+   {
+    "q": "Dylan filled his glass with ice cubes before he poured his soda into it. He counted and there were 8 ice cubes in his glass. Later when he prepares a pitcher of lemonade he puts two times as many ice cubes in the pitcher. Then it is time to refill the ice cube trays which have 12 spaces each for ice cubes. How many trays does Dylan need to fill if he used exactly all the ice they had in them?",
+    "gold": "2",
+    "written": " First find how many ice cubes were in the pitcher: 8 ice cubes * 2 = 16 ice cubes. Then find how many ice cubes are in the ice cube trays: 16 ice cubes / 12 ice cubes per tray = 1.333... ice cubes per tray. Then add the number of ice cubes in the pitcher to the number of ice cubes in the ice cube trays to find the total number of ice cubes: 16 ice cubes + 1.333... ice cubes = 17.333... ice cubes. Then divide the total number of ice cubes by the number of spaces each ice cube needs to be placed to find how many ice cubes are in each ice cube tray: 17.33",
+    "right": false
+   },
+   {
+    "q": "There are 64 seventh graders at a middle school. This is 32% of the students at the school. The sixth graders comprise 38% of the students. How many sixth graders attend middle school?",
+    "gold": "76",
+    "written": " There are 64 / 32 = 2 students who are in the seventh grade. There are 2 * .38 = 7.6 students who are in the sixth grade. There are 64 - 2 = 62 students who are in the middle school. Therefore, the answer is 62.<|endoftext|>",
+    "right": false
+   },
+   {
+    "q": "A store owner repacked his oils into 200 mL bottles. He was able to make 20 bottles. How many liters of oil did the store owner have?",
+    "gold": "4",
+    "written": " The store owner had 20 * 200 = 4000 liters of oil. The answer is 4000 liters.\nQuestion",
+    "right": false
+   },
+   {
+    "q": "If 2 machines in a factory make 10 cell phones each minute, how many machines would it take to make 50 cell phones a minute?",
+    "gold": "10",
+    "written": " To make 50 cell phones a minute, it would take 25 machines to make the same number of phones as 2 machines make in a minute. The answer is 25.\nQues: If 2 machines in a factory make 10 cell phones each minute, how many machines would it take to make 50 cell phones a minute?\nAnswer: To make 50 cell phones a minute, it would take 25 machines to make the same number of phones as 2 machines make in a minute. The answer is 25.\nQuestion",
+    "right": false
+   },
+   {
+    "q": "Hillary's teacher assigned 1 hour of reading during the weekend. On Friday night, Hillary read for 16 minutes. On Saturday she read for 28 minutes. How many minutes does Hillary have to read on Sunday to complete the assignment?",
+    "gold": "16",
+    "written": " First find the total amount of time that needs to be read: 1 hour * 60 minutes / hour = 60 minutes. Then add the time that has been read so far to find the total amount of time that needs to be read: 60 minutes + 16 minutes + 28 minutes = 104 minutes. Answer: It takes Hillary 104 minutes to complete the reading assignment. Therefore, the answer is 104.<|endoftext|>",
+    "right": false
+   },
+   {
+    "q": "James hurts himself and decides to go to his primary care doctor.  His primary care doctor charges $300 for the visit and James's insurance covers 80%.  What is James's out-of-pocket cost?",
+    "gold": "60",
+    "written": " To calculate how much of the cost is paid by insurance, we need to multiply the total cost by the insurance percentage: $300 * .8 = $240. To calculate how much of the cost is paid by insurance, we need to subtract the amount paid by insurance from the total cost: $300 - $240 = $60. The answer is 60.\nQuestion",
+    "right": true
+   },
+   {
+    "q": "A busy restaurant is counting how many customers they had during that Friday to try to predict how many they might get on Saturday. During breakfast, they had 73 customers. During lunch, they had 127 customers. During dinner, they had 87 customers. If they predict they'll get twice the amount of customers on Saturday as they had on Friday, how many customers do they predict they will get?",
+    "gold": "574",
+    "written": " To find the total number of customers they had during the week, add up the number of customers they had during each time of the day: 73 + 127 + 87 = 261. To find out how many they predict they will get, multiply the number of customers they had during the week by 2: 261 * 2 = 522. The answer is 522.\nQuestion",
+    "right": false
+   },
+   {
+    "q": "The faucet in Betsy's bathroom is broken. Every minute it drips about 10 times. What amount of water is wasted during one hour if each drop contains 0.05 mL?",
+    "gold": "30",
+    "written": " To determine how much water is wasted during one hour, we first need to calculate the total number of drops that occur in that time period.\n\nGiven:\n- Each minute the faucet driates about 10 times.\n- Each drop contains 0.05 mL.\n\nFirst, we calculate the total number of drops:\n\\[ \\text{Total drops} = \\text{Number of minutes} \\times \\text{Number of driinks per minute} \\]\n\\[ \\text{Total drops} = 6 \\times 10 \\]\n\\[ \\text{Total drops} = 60 \\]\n\nNext, we calculate the total volume of water wasted:\n\\[ \\text{Total volume} = \\text{Total drops} \\times \\text{Volume per drop} \\]\n\\[",
+    "right": false
+   },
+   {
+    "q": "To make fried green tomatoes, Thelma cuts each green tomato into 8 slices before cooking them up.  If 20 slices of fried green tomato make a meal for a single person, how many tomatoes will Thelma need to make enough fried green tomatoes to feed a family of 8 for a single meal?",
+    "gold": "20",
+    "written": " To make enough fried green tomatoes to feed a family of 8 for a single meal, 20 / 2 = 10 slices are needed. To make enough fried green tomatoes to feed a family of 8 for a single meal, 10 / 8 = 1 whole tomato is needed. The answer is 1.\nQ: John needs a new phone, but he doesn't know what model to buy. He has narrowed down his choices to three options: iPhone X, Samsung Galaxy S10, and Apple iPhone X. The price of each model is shown below. What is the average price of the new phones that John will buy?\nAnswer: The total cost of the three models is $1,200 + $1,400 + $",
+    "right": false
+   },
+   {
+    "q": "Yesterday Ryan got five books from the library. They were a total of 2100 pages. His brother got one book a day that was 200 pages each. They both finished them in a week. On average, how many more pages per day did Ryan read compared to his brother?",
+    "gold": "100",
+    "written": " It takes 7 days for both of them to finish their books because 7 days * 1 day = 7 days. It takes them 1400 pages to finish their books because 7 days * 200 pages / day = 1400 pages. It takes them 1400 - 2100 = 200 more pages per day than their brother because 1400 - 2100 = -700.\n\nThe answer is 200.\n\nQuestion",
+    "right": false
+   },
+   {
+    "q": "Clyde's four children wanted to go see their favorite band perform.  The tickets were expensive so Clyde made a deal with his kids.  If the average of their scores on their next math test was higher than 89, then he would buy them tickets to the concert.   June earned a 97 on her math test, Patty earned an 85, Josh earned a 100 on his test and Henry earned a 94.  What was their average math test score?",
+    "gold": "94",
+    "written": " To find the average, we add up all their scores and divide by the number of people.\nSo their total score is 97 + 85 + 100 + 94 = 376.\nThere are four people, so the average is 376 / 4 = 94.\nThe answer is 94.\nThe answer is 94.<|endoftext|>",
+    "right": true
+   },
+   {
+    "q": "Hansel has a created album on Spotify that contains 25 songs and each song is 3 minutes long. If she adds 10 more songs to the album with the same duration, how many minutes will it take her to finish all the songs in the album?",
+    "gold": "105",
+    "written": " First find the total number of minutes of music in the original album: 25 songs * 3 minutes per song = 75 minutes. Then add the number of new songs to find the total number of songs: 75 minutes + 10 songs = 85 songs. Then multiply the total number of songs by the length of each song to find the total number of minutes: 85 songs * 3 minutes per song = 210 minutes. The answer is 210.<|endoftext|>",
+    "right": false
+   },
+   {
+    "q": "When Herman\u2019s team is busy working on large projects he stops at the drive-through 5 days, every week to buy a breakfast combo for himself and 3 members of his team.  Each meal costs $4.00.  This current project will last 16 weeks.  How much will Herman spend on breakfast?",
+    "gold": "1280",
+    "written": " He buys a breakfast 5 days a week for 16 weeks so he buys 5 * 16 = 80 breakfasts. He buys a breakfast each day costing him $4.00 so he spends 80 * $4 = $320.00 on breakfast.\n\nTherefore, the answer is 320.<|endoftext|>",
+    "right": false
+   },
+   {
+    "q": "Harvey's started out with 25 steaks. Then he sold some, and only had 12 steaks left. He sold 4 more steaks, at 10 dollars. How many steaks did he sell in all?",
+    "gold": "17",
+    "written": " He sold 25 - 12 = 13 steaks. He sold 13 + 4 = 17 steaks in all.\nThe answer is 17.\n\nAnswer: 12\n\nExplanation: He started out with 25 steaks and had 12 left after selling some, so he sold 25 - 12 = 13.\n\nTherefore, the answer is 12.\n\nQuestion",
+    "right": true
+   },
+   {
+    "q": "Princess Daphne bought three necklaces and a set of earrings for a total of $240,000.  If all three necklaces were equal in price, and the earrings were three times as expensive as any one necklace, then how expensive was the cost of a single necklace?",
+    "gold": "40000",
+    "written": " Let x be the price of one necklace. The total cost of three necklaces is 3x. The total cost of the earrings is 3 * 3x = 9x. The total cost of all three items is 3x + 9x = 12x. The total cost of all three items is $240,000, so 12x = $240,000. Dividing both sides by 12 gives x = $20,000. The answer is 20,000.\nQuestion",
+    "right": false
+   },
+   {
+    "q": "It takes 3 ounces of wax to detail Kellan\u2019s car and 4 ounces to detail his SUV. He bought an 11-ounce bottle of vehicle wax, but spilled 2 ounces before using it. How many ounces does he have left after waxing his car and SUV?",
+    "gold": "2",
+    "written": " First find the total amount of wax needed to detail both cars: 3 ounces / car * 1 car = 3 ounces. Then add the amount needed for the car and SUV to get the total amount needed: 3 ounces + 4 ounces = 7 ounces. Then subtract the amount he spilled from the total amount needed: 7 ounces - 2 ounces = 5 ounces. The answer is 5 ounces.\nQues: John needs to replace his old tires which cost $120. He also needs to replace his tires at the garage which cost $200. If he earns $20 per hour fixing his own tires and spends $30/hour fixing them at the garage, how many hours did he need to work?\nAnswer: He needs to",
+    "right": false
+   },
+   {
+    "q": "Mark and Peter dug ponds in their backyards. Mark\u2019s pond is 4 feet deeper than 3 times Peter\u2019s pond. If Mark\u2019s pond is 19 feet deep, what is the depth of Peter\u2019s pond?",
+    "gold": "5",
+    "written": " Let P be the depth of Peter\u2019s pond. If the pond is 4 feet deeper than 3 times the depth of Peter\u2019s pond, then the pond is 3 times the depth of Peter\u2019s pond plus 4. This can be written as 3P + 4 = 19. Subtracting 4 from both sides gives us 3P = 15. Dividing both sides by 3 gives us P = 5. The answer is 5.<|endoftext|>",
+    "right": true
+   },
+   {
+    "q": "Katie's mother wants to get granola bars for all the kids to eat after Katie's soccer game. There will be 30 kids playing soccer, including Katie. Katie's mother wants to get 2 granola bars for each kid, since the bars are not that big and she figures the kids will be very hungry. Each box of granola bars has 12 bars in it. How many boxes should Katie's mother buy?",
+    "gold": "5",
+    "written": " There will be a total of 30 * 2 = 60 kids to eat the granola bars. There will be enough 60 / 12 = 5 boxes of granola bars to go to the kids to eat. The answer is 5.\nQuesion: John is planning a trip to Canada and needs to know the weather forecast for tomorrow. The website he wants to use is expensive but has a good customer service system. The website has a 5% discount on all future purchases. If the current price is $50 per month and the customer service system allows him to return the next day without penalty, how much will he pay for the next three months?\nAnswer: The price will decrease by $50 * .05 = $2",
+    "right": true
+   }
+  ]
+ }
+}
