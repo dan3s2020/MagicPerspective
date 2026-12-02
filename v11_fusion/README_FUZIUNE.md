@@ -152,3 +152,26 @@ organismul; nu scrie nimic. Măsura e răspunsul final corect:
 fără V11. Formularea diferă de soluția de referință, deci soluții întregi identice: 0.
 
 Cu ochii închiși, tot 0.
+
+## R și pereții (Octopus) adus în lumea text a lui V11 — 2026-12-02
+
+Cerut: „Si nu ar trebuii să folosești R si forma soluției să își îmbunătățească predicția învățând din greșeli ?ca în octopus v7-v8 sau v12? Concept flow dynamics etc? ... din greșeli sau "pereți" învăța cel mai mult” / „trebuie sa cauți si sa studiezi mecanismele”.
+
+Mecanismele găsite (sursa lor, nu altele):
+- **R (OctopusV2 `RECURSIVE-SELF-FOCUS-V2-SERIOUS-TRAINING-20261003`, `src/r/base-r-learning-adapter.js`)**: orice experiență e dovadă; *surpriza* = cât se abate eroarea de cea așteptată (EMA medie/varianță) → crește plasticitatea (`correctionGain = 0.70 + 0.90·surpriză`), „surprise changes plasticity, never acceptance”; „Failure can teach more than success” (`V7_COMPLETION_MATRIX.md`).
+- **V7 RVSI-SEIL / BRSI1 (Octopus `v8_QandA_BRSI1`, `EGO_V7_*_CONTRACT.md`)**: stările eșuate puse lângă stări reușite asemănătoare, mutarea reușită devine ținta; mutările respinse luate cu încredere mare = diagnosticul; challenger vs control cu același calcul; succesorul își strânge propriile dovezi noi (recursia).
+- **Concept Flow Dynamics (OctopusV2 `Concept-Flow-Dynamics`, `medium.js`)**: rezistență contextuală a tranziției învățată din rezultate (fără `if wall`), canale: succesul sapă canal, peretele îl ridică.
+- **Text Organism V1**: „wall / blocked move → low-support / wrong continuation”; Token Swarm: ramurile greșite clasate sub cea adevărată, normalizat.
+
+Ce am construit (opt-in, nimic vechi schimbat): organismul **scrie singur** probleme de antrenament cu ochii Qwen deschiși (`gguf_prep/rlive.py`), lovește pereți, iar stările trăite de el (pe care antrenamentul cu textul adevărat nu i le arată niciodată) devin lumea `glived` (`worlds/lived.py`, `FUSION_LIVED=...`); plasticitatea R pe fiecare pas (`life.py`: o lume își poate da propria greutate per pas).
+
+Rezultate (aceleași 50 probleme noi, scris singur, ochi deschiși; baza `qopen` = 8/50, reprodus exact și cu scrierea în paralel):
+| varianta | final corect /50 |
+|---|---|
+| control: +8000 episoade text adevărat (același calcul) | 7 |
+| perete = abatere de la textul referinței, +R | 6 |
+| la fel, fără ponderile R | 6 |
+| perete real (număr/operație care nu e în forma soluției, cerc, oprire devreme), ținta = toate mutările care nu sunt pereți, +R | 5 |
+| mediul de rezistență CFD învățat trăind 100 probleme, frânează alegerea | 0 |
+
+**Niciuna nu bate baza** (diferențele 5–8 sunt în zgomotul a 50 de probleme, mediul CFD strică clar: oprește organismul să termine). Concluzia măsurată: cu percepția actuală (10 trăsături pe cuvânt candidat) organismul nu poate *vedea* diferența dintre un perete și o mutare bună (un cerc, un număr nevăzut), deci peretele nu are de unde să-l învețe; R amplifică o eroare pe care corpul nu o poate reprezenta. Rezultatele: `results_f/r_walls/`.

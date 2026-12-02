@@ -95,7 +95,8 @@ def live_step(brain, eps, mode='organ', learn=False, explore=0.0, rng=None, reco
         for k, e in enumerate(eps):
             y, yn, D = e.mind.target()
             ys.append(y); yns.append(yn); masks.append(e.mind.mask())
-            ws.append((1 + 3 * math.exp(-e.t / 3)) * FAMILY_W.get(e.family, 1.0)); sh.append(1.0 if mode == 'organ' else 0.0)
+            wt = getattr(e.mind, 'wt', None)   # a world that carries its own per-step plasticity (R: surprise, walls)
+            ws.append((wt() if wt else (1 + 3 * math.exp(-e.t / 3))) * FAMILY_W.get(e.family, 1.0)); sh.append(1.0 if mode == 'organ' else 0.0)
         brain.backward(o, np.concatenate(ys), np.concatenate(masks), np.concatenate(yns), G['wid'], len(eps), dict(w=ws, shape=sh))
         brain.step()
     if record and ctx is not None:

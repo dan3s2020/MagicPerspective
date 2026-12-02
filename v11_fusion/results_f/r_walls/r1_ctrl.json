@@ -1,0 +1,27 @@
+{
+ "args": {
+  "families": "gtext",
+  "episodes": 8000,
+  "parallel": 16,
+  "seed": 11,
+  "lr": 0.003,
+  "C": 16,
+  "count": 16,
+  "save": "results_f/r1_ctrl.npz",
+  "out": "results_f/r1_ctrl.json",
+  "old": "",
+  "load": "results_f/qopen.npz",
+  "extra": "",
+  "fw": "",
+  "organs": 0,
+  "F": 10
+ },
+ "train_s": 112,
+ "gtext": {
+  "organ": 0.7555,
+  "map": 0.71,
+  "shape": 0.308,
+  "gold_in_candidates": 0.9452,
+  "positions": 7480
+ }
+}

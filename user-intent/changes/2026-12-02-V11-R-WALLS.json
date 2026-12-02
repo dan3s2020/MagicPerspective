@@ -1,0 +1,8 @@
+{
+  "id": "2026-12-02-V11-R-WALLS",
+  "user_source": ["Si nu ar trebuii să folosești R si forma soluției să își îmbunătățească predicția învățând din greșeli ?ca în octopus v7-v8 sau v12? Concept flow dynamics etc? Aveam deja un sistem recursiv de învațare prin care își imbunătatea predicția din reușite si greseli,dar din greșeli sau \"pereți\" învăța cel mai mult", "Nu le mai știu exact .. Erau înainte de \"principal\" ,de la v7 in sus în primul repo octopus sau octopus v2 trebuie sa cauți si sa studiezi mecanismele"],
+  "baseline": "15d2d2b (v11_fusion qopen: 8/50 writing alone, eyes open)",
+  "changed_files": ["v11_fusion/engine/life.py (optional per-step weight hook, unchanged when a world has none)", "v11_fusion/worlds/__init__.py (opt-in glived only with FUSION_LIVED)", "v11_fusion/worlds/lived.py (new)", "v11_fusion/gguf_prep/rlive.py (new)", "v11_fusion/README_FUZIUNE.md", "v11_fusion/results_f/r_walls/"],
+  "tests": ["tests/test_v11.py 9/9 OK", "tests/gradcheck.py worst relative error 0.0014", "rlive.py eval reproduces qopen 8/50 exactly"],
+  "result": "no variant beats the baseline; recorded as negative evidence"
+}

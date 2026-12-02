@@ -1,0 +1,36 @@
+{
+ "args": {
+  "families": "gtext",
+  "episodes": 4000,
+  "parallel": 16,
+  "seed": 11,
+  "lr": 0.003,
+  "C": 16,
+  "count": 16,
+  "save": "results_f/r1_R.npz",
+  "out": "results_f/r1_R.json",
+  "old": "",
+  "load": "results_f/qopen.npz",
+  "extra": "glived:4000",
+  "fw": "",
+  "organs": 0,
+  "F": 10
+ },
+ "train_s": 97,
+ "gtext": {
+  "organ": 0.7369,
+  "map": 0.71,
+  "shape": 0.2631,
+  "gold_in_candidates": 0.9452,
+  "positions": 7480
+ },
+ "old": {
+  "glived": {
+   "solved": 1.0,
+   "bce0": 0.23627068102359772,
+   "ratio": 0.4816640690940045,
+   "ucorr": 0.6924357158300884,
+   "accuracy": 0.08547013111157847
+  }
+ }
+}
