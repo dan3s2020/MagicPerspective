@@ -51,3 +51,25 @@ class LivedMind2(LivedMind):
             if int(c) in self.rest: y[i + 1] = 1
             if int(c) in good: yn[i + 1] = 1
         return y, yn, max(1, len(self.rest))
+
+
+from .gguftext import GTextMind3
+class LivedMind3(GTextMind3):
+    """v3 graph (it sees numbers seen/computed, its own circling, the stage) + the wall as part of the combination that led to it:
+    at the wall the right move is the path's word if it is not a wall itself (else every candidate that is not a wall); on the
+    moves just before a wall (the combination that walked into it) the path's word, with plasticity decaying with distance;
+    on free moves far from any wall its own move (success, low plasticity)."""
+    def _build(self):
+        super()._build(); self.st = self.w.pos_list[self.t]
+    def wt(self): return float(self.st.get('wt', 1.0))
+    def target(self):
+        st = self.st; y = np.zeros(self.N, np.float32); yn = np.zeros_like(y); g = int(st['gold']); goods = set(int(c) for c in st['good'])
+        if st['wall']:   # back to the path; if its word is not here, a non-wall move that is in the solution's shape
+            sh = goods & set(int(x) for x in self.rest); good = {g} if (g in goods) else (sh or goods)
+        elif st.get('pre', 99) <= 3 and g in set(int(c) for c in self.cand): good = {g}
+        else: good = {int(st['own'])}
+        for i, c in enumerate(self.cand):
+            if int(c) in self.rest: y[i + 1] = 1
+            if int(c) in good: yn[i + 1] = 1
+        return y, yn, max(1, len(self.rest))
+    mask = GTextMind3.mask

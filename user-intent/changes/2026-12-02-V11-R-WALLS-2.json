@@ -1,0 +1,6 @@
+{"id": "2026-12-02-V11-R-WALLS-2",
+ "user_source": "\"organismul nu vede peretele\" ,exact,pentru ca intai perspectiva lui R ... atunci peretele a devenit o parte din combinatia/miscarile/transformarile pe care le-a facut pana a dat acest next token incorect ... poti continua si cu \"să pun în graf, ca noduri, ce lipsește...\" dar sa nu excluzi ce ti-am zis, testeaza si incearca tot felul de variante pana ajungi la rezultatul dorit",
+ "baseline": "7f077b4",
+ "changed_files": ["v11_fusion/worlds/gguftext.py (GTextWorld.split; new GTextMind3)", "v11_fusion/worlds/__init__.py (gtext3 inside the existing FUSION_GW opt-in; LivedMind3 opt-in)", "v11_fusion/worlds/lived.py", "v11_fusion/gguf_prep/rlive.py", "v11_fusion/gguf_prep/credit.py", "v11_fusion/fusion.py (eval of gtext3)", "v11_fusion/README_FUZIUNE.md", "v11_fusion/results_f/r_walls/"],
+ "tests": ["tests/test_v11.py OK"],
+ "result": "real walls halved in one variant; final answers not above baseline 8/50"}

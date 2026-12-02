@@ -10,7 +10,8 @@ MODE, GW = sys.argv[1], sys.argv[2]; os.environ['FUSION_GW'] = GW
 from engine.portal import Brain, batch_graphs
 from engine.backend import make_backend
 from engine.organs import OrganBrain
-from worlds.gguftext import GTextMind
+from worlds.gguftext import GTextMind, GTextMind3
+MIND = os.environ.get('MIND', '1')
 D = pickle.load(open(GW, 'rb')); P = D['P'].astype(np.float32); pieces = D['pieces']; b = D['bridge']; digit = D['digit']; TOK = D['toks']
 ix = {t: i for i, t in enumerate(TOK)}
 mk = lambda k: (lambda x, m=D['maps'][k]: ((x - m[0]) / m[1]) @ m[2])
@@ -42,7 +43,11 @@ def feats_many(curs, L0s, qsets, states):
         res.append((cand.astype(np.int32), np.stack(feats, 1).astype(np.float32), Le))
     return res
 class Wo_: closed = False; family = 'gtext'
-def mind_of(cand, X, cur, qset):
+def mind_of(cand, X, cur, qset, said=None, qn=None):
+    if MIND == '3':
+        w = Wo_(); w.pos_list = [dict(cand=cand, X=X, gold=-1, rest=np.zeros(0, np.int32), self=cur[-1], ctx=np.array(cur[-8:], np.int32), qrows=np.array(qset, np.int32),
+                                      said=np.array(said, np.int32), qn=qn)]; w.k = 1
+        m = GTextMind3.__new__(GTextMind3); m.w = w; m.D = D; m.t = 0; m.correct = 0; m._build(); return m
     w = Wo_(); m = GTextMind.__new__(GTextMind); m.w = w; m.D = D; m.t = 0; m.correct = 0
     m.cand = cand; m.X = X; m.gold = -1; m.rest = set(); m.selfw = cur[-1]; m.N = len(cand) + 1; return m
 def v11_q(brain, items):
@@ -61,6 +66,9 @@ def is_wall(said, r, R, qnums):
         g = tuple(seq[-4:]); n_own = sum(1 for i in range(len(seq) - 3) if tuple(seq[i:i + 4]) == g); A = R['A']
         n_ref = sum(1 for i in range(len(A) - 3) if tuple(A[i:i + 4]) == g)
         if n_own > max(1, n_ref): return True
+    if text.rfind('<<') > text.rfind('>>'):   # inside an open expression: it must stay a beginning of one of the solution's (closing it without '=' is a wall too)
+        seg = t2[text.rfind('<<') + 2:]
+        return not any((e + '=').startswith(seg) for e in R['exprs'])
     m = re.search(r'<<([^<>=]*)$', t2)
     if m: return not any(e.startswith(m.group(1)) for e in R['exprs'])
     if '#' in pc and '####' not in text and text.count('<<') < R['nexpr']: return True
@@ -143,7 +151,7 @@ def write_many(probs, brain, eyes, record=False, maxextra=24, lost=10):
         if not live: break
         states = eyes.last([[TOK[r] for r in s['cur']] for s in live])
         F = feats_many([s['cur'] for s in live], [s['L0'] for s in live], [s['qset'] for s in live], states)
-        Qs = v11_q(brain, [(cand, X, s['cur'], s['qset']) for (cand, X, _), s in zip(F, live)])
+        Qs = v11_q(brain, [(cand, X, s['cur'], s['qset'], s['said'], s['qn']) for (cand, X, _), s in zip(F, live)])
         for s, (cand, X, _), q in zip(live, F, Qs):
             if MED is not None:   # the medium's resistance slows the move through it (permeability ** LAM)
                 av = avail_nums(s); FC = [concepts(s['said'], int(c), av) for c in cand]; Rr = np.array([MED.predict(f, ck) for f, ck in FC])
@@ -156,7 +164,7 @@ def write_many(probs, brain, eyes, record=False, maxextra=24, lost=10):
             if record:
                 pr = np.exp(q - q.max()); pr /= pr.sum(); gold = A[j] if j < len(A) else -1; gi = np.flatnonzero(cand == gold)
                 s['T'].append(dict(cand=cand, X=X, gold=gold, rest=np.array(sorted(set(A[j:])), np.int32), self=s['cur'][-1], ctx=np.array(s['cur'][-8:], np.int32),
-                                   qrows=np.array(s['qset'], np.int32), conf=float(pr[a]), pgold=float(pr[gi[0]]) if len(gi) else 0.0, gold_in=bool(len(gi))))
+                                   qrows=np.array(s['qset'], np.int32), said=np.array(s['said'], np.int32), qn=s['qn'], conf=float(pr[a]), pgold=float(pr[gi[0]]) if len(gi) else 0.0, gold_in=bool(len(gi))))
             sw = is_wall(s['said'], r, s['R'], s['qn'])
             if record and WALLS == 'semantic':
                 good = np.array([c for c in cand if not is_wall(s['said'], int(c), s['R'], s['qn'])], np.int32)

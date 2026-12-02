@@ -4,7 +4,7 @@ the teacher's shape (training only), and the references without learning."""
 from .grid import GridMaze, GridMind
 from .states import GraphWorld, SatWorld, SymbolWorld, CarWorld, make_mind
 from .symbolic import TextWorld, TextMind, VoterWorld, VoterMind
-from .gguftext import GTextWorld, GTextMind, GTextMind2
+from .gguftext import GTextWorld, GTextMind, GTextMind2, GTextMind3
 
 FAMILIES = {}
 
@@ -29,8 +29,9 @@ if _os.path.exists(_os.environ.get('FUSION_GW', '')):   # the GGUF text worlds e
     register('gtext', lambda seed, size: GTextWorld(seed, 'train' if size == 0 else 'test', False), lambda w: GTextMind(w), [0], [1], 'Text GGUF (ochi deschiși)')
     register('gtextc', lambda seed, size: GTextWorld(seed, 'train' if size == 0 else 'test', True), lambda w: GTextMind(w), [0], [1], 'Text GGUF (ochi închiși)')
     register('gtext2', lambda seed, size: GTextWorld(seed, 'train' if size == 0 else 'test', False), lambda w: GTextMind2(w), [0], [1], 'Text GGUF v2 (ochi deschiși)')
+    register('gtext3', lambda seed, size: GTextWorld(seed, 'train' if size == 0 else 'test', False), lambda w: GTextMind3(w), [0], [1], 'Text GGUF v3 (vede numere, cercuri, etapa)')
     register('gtextc2', lambda seed, size: GTextWorld(seed, 'train' if size == 0 else 'test', True), lambda w: GTextMind2(w), [0], [1], 'Text GGUF v2 (ochi închiși)')
 if _os.environ.get('FUSION_LIVED'):   # opt-in: the organism's own lived writing with walls (gguf_prep/rlive.py)
-    from .lived import LivedWorld, LivedMind, LivedMind2
-    _LM = LivedMind2 if _os.environ.get('FUSION_LIVED_WALLS') == 'semantic' else LivedMind
+    from .lived import LivedWorld, LivedMind, LivedMind2, LivedMind3
+    _LM = {'semantic': LivedMind2, 'v3': LivedMind3}.get(_os.environ.get('FUSION_LIVED_WALLS'), LivedMind)
     register('glived', lambda seed, size: LivedWorld(seed, 'train'), lambda w: _LM(w), [0], [0], 'Text trăit singur, cu pereți (R)')

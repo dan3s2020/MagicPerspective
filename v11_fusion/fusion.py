@@ -9,7 +9,7 @@ from engine.portal import Brain, batch_graphs
 from engine.backend import make_backend
 from engine.life import run_episodes, evaluate, seed_of, SEEDS
 from worlds import FAMILIES
-from worlds.gguftext import data, GTextWorld, GTextMind, GTextMind2
+from worlds.gguftext import data, GTextWorld, GTextMind, GTextMind2, GTextMind3
 
 def full_text_eval(brain, closed, mode='organ', Mind=GTextMind):
     """every position of every new text: the organism's choice (q) vs the map alone (classic)"""
@@ -63,9 +63,9 @@ if __name__ == '__main__':
     if a.episodes: run_episodes(brain, specs, 'organ', learn=True, parallel=a.parallel, explore=0.1, rng=np.random.default_rng(a.seed), on_done=prog)
     if a.save: brain.save(a.save)
     res = {'args': vars(a), 'train_s': round(time.time() - t0)}
-    for fam in ('gtext', 'gtextc', 'gtext2', 'gtextc2'):
+    for fam in ('gtext', 'gtextc', 'gtext2', 'gtextc2', 'gtext3'):
         if fam in fams:
-            res[fam] = full_text_eval(brain, fam.startswith('gtextc'), Mind=GTextMind2 if fam.endswith('2') else GTextMind); print(fam, res[fam], flush=True)
+            res[fam] = full_text_eval(brain, fam.startswith('gtextc'), Mind=GTextMind3 if fam.endswith('3') else (GTextMind2 if fam.endswith('2') else GTextMind)); print(fam, res[fam], flush=True)
     old = [f for f in fams if not f.startswith('gtext')] if a.old != 'none' else []
     if old:
         ev = evaluate(brain, old, count=a.count, modes=('organ',)); res['old'] = {f: {k: v for k, v in ev[f]['organ'].items() if k in ('solved', 'bce0', 'ratio', 'accuracy', 'ucorr')} for f in old}

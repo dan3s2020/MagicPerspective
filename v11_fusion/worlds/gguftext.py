@@ -32,7 +32,7 @@ class GTextWorld:
         else:   # test: windows that cover the new texts in order
             ti = seed % len(S); L = len(S[ti]); st = int(r.integers(max(1, L - WIN + 1)))
         self.ti, self.start, self.k = ti, st, min(WIN, L - st); self.pos_list = S[ti][st:st + self.k]; self.closed = closed
-        self.family = 'gtextc' if closed else 'gtext'; self.seed = seed
+        self.family = 'gtextc' if closed else 'gtext'; self.seed = seed; self.split = 'B' if split == 'train' else 'C'
 
     def content_hash(self):
         return f'{self.family}|{self.seed}|{self.ti}|{self.start}'
@@ -133,3 +133,58 @@ class GTextMind2(GTextMind):
         return [0, 1 + int(np.argmax(p[1:1 + self.nc]))]
     def classic(self):
         p = np.zeros(self.N, np.float32); p[1:1 + self.nc] = self.X[:, 2] if self.w.closed else self.X[:, 0]; return p
+
+
+_PC = {}
+def _rels(D, said, cand, qn):
+    """what the organism can perceive of its own writing (no reference): relation nodes and which candidates they touch.
+    'self' side: the stage it is in (steps written, inside an expression, after ####). candidate side: a digit continues a
+    number of the question / a number it computed / a number it already wrote / no number it has seen; a word that would make
+    it circle (repeat its own phrase)."""
+    import re
+    pc = D['pieces']; text = ''.join(pc[r] for r in said); said = [int(x) for x in said]
+    glob = [f'rel/stage:{min(3, text.count("<<"))}', f'rel/lines:{min(3, text.count(chr(10)))}']
+    if re.search(r'<<[^<>]*$', text): glob.append('rel/inside-expr')
+    if '####' in text: glob.append('rel/after-final')
+    res = set(x.rstrip('.') for x in re.findall(r'>>(\d[\d.]*)', text)); wr = set(n.replace(',', '') for n in re.findall(r'\d[\d,]*(?:\.\d+)?', text))
+    four = {}; two = {}
+    for i in range(len(said) - 3): four[tuple(said[i:i + 4])] = four.get(tuple(said[i:i + 4]), 0) + 1
+    for i in range(len(said) - 1): two[tuple(said[i:i + 2])] = two.get(tuple(said[i:i + 2]), 0) + 1
+    m0 = re.search(r'(\d[\d,]*(?:\.\d*)?)$', text); pre = m0.group(1).replace(',', '') if m0 else ''
+    touch = {}
+    for i, c in enumerate(cand):
+        p = pc[int(c)]; ts = []
+        if len(said) >= 3 and four.get(tuple(said[-3:] + [int(c)]), 0) >= 1: ts.append('rel/repeat4')
+        if len(said) >= 1 and two.get((said[-1], int(c)), 0) >= 2: ts.append('rel/repeat2')
+        s = p.strip()
+        if s[:1].isdigit():
+            n = ((pre if p[:1].isdigit() else '') + s).replace(',', '').rstrip('.')
+            hit = False
+            for name, S_ in (('rel/q-number', qn), ('rel/result', res), ('rel/written-number', wr)):
+                if any(x.startswith(n) for x in S_): ts.append(name); hit = True
+            if not hit: ts.append('rel/unseen-number')
+        if '#' in p: ts.append('rel/final-mark')
+        for t in ts: touch.setdefault(t, []).append(i)
+    return glob, touch
+
+
+class GTextMind3(GTextMind2):
+    """v3: v2 + what it could not see: the numbers seen and computed, its own phrases (circling), the stage of the solution."""
+    def _build(self):
+        super()._build(); st = self.w.pos_list[self.t]; D = self.D
+        qn = st['qn'] if 'qn' in st else (D['qn_' + self.w.split][self.w.ti] if hasattr(self.w, 'split') else set())
+        self.glob, self.touch = _rels(D, st.get('said', np.zeros(0, np.int32)), self.cand, qn)
+        self.rel = self.glob + sorted(self.touch); self.N = 1 + self.nc + len(self.ctx) + len(self.q) + len(self.rel)
+
+    def graph(self):
+        g = super().graph(); n0 = 1 + self.nc + len(self.ctx) + len(self.q); n = self.N
+        lab = g['labels'] + [[r] for r in self.rel]
+        X = g['X']   # v2 already sized the graph with the relation nodes (their features stay zero: the label is what they are)
+        s, d = g['edges']; E = []
+        for k, r in enumerate(self.rel):
+            j = n0 + k
+            if r in self.touch: E += [(1 + i, j) for i in self.touch[r]]
+            else: E.append((0, j))
+        if E:
+            E = np.array(E, np.int64); s = np.r_[s, E[:, 0], E[:, 1]]; d = np.r_[d, E[:, 1], E[:, 0]]
+        return dict(n=n, X=X, labels=lab, family=self.w.family, edges=(s, d), K=3)

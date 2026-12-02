@@ -175,3 +175,20 @@ Rezultate (aceleași 50 probleme noi, scris singur, ochi deschiși; baza `qopen`
 | mediul de rezistență CFD învățat trăind 100 probleme, frânează alegerea | 0 |
 
 **Niciuna nu bate baza** (diferențele 5–8 sunt în zgomotul a 50 de probleme, mediul CFD strică clar: oprește organismul să termine). Concluzia măsurată: cu percepția actuală (10 trăsături pe cuvânt candidat) organismul nu poate *vedea* diferența dintre un perete și o mutare bună (un cerc, un număr nevăzut), deci peretele nu are de unde să-l învețe; R amplifică o eroare pe care corpul nu o poate reprezenta. Rezultatele: `results_f/r_walls/`.
+
+### Runda 2: peretele aflat din greșeală, devenit parte din combinația care a dus la el — 2026-12-02
+
+Cerut: „pe parcursul in care isi modifica credintele, credea ca poate sa puna x ca urmatorul token si a dat eroare? atunci peretele a devenit o parte din combinatia/miscarile/transformarile pe care le-a facut pana a dat acest next token incorect ... mai multe reguli sunt ascunse in umbra a ce greseste” + „să pun în graf, ca noduri, ce lipsește”.
+
+- `GTextMind3` (`gtext3`): graful vede ce îi lipsea — noduri de relație: număr din întrebare / rezultat calculat / număr deja scris / număr nevăzut, „m-aș repeta” (cerc), etapa (câte expresii, în expresie, după ####).
+- `LivedMind3` + `gguf_prep/credit.py`: la perete ținta e drumul (cuvântul soluției dacă nu e el însuși perete, altfel o mutare din forma soluției care nu e perete); cele 3 mutări dinainte primesc și ele ținta drumului, cu plasticitate care scade cu distanța (combinația care a dus în perete); mutările libere: propria mutare, plasticitate mică.
+
+| varianta (aceleași 50) | final | pereți reali |
+|---|---|---|
+| baza qopen | 8 | — |
+| v3 doar percepție (text adevărat) | 4 | 1655 |
+| v3 + pereți, ținta „orice nu e perete” | 4 | **859** |
+| v3 + pereți, ținta = drumul / forma | 2 | 1038 (a găsit o portiță: închide expresia cu `>>` fără `=`) |
+| portița închisă, pereți noi pe alte 130 de probleme, mai puțină lume trăită | 3 | 1573 |
+
+Ce s-a văzut: învățarea din pereți **funcționează ca descoperire de reguli** — pereții reali s-au înjumătățit, și a găsit singur o portiță din umbra regulilor mele. Dar ce pune în locul peretelui nu e drumul bun: acolo nu știe numărul corect, pentru că ochii (o hartă liniară a stării Qwen) nu i-l dau. Finalul corect nu a depășit baza.
