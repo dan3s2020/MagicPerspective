@@ -1,0 +1,6 @@
+{"id": "2026-12-03-V11-GGUF-LOOK",
+ "user_source": "Acuma testeaza cu tot ce avem, nu doar cu research-ul. Testează până când faci organismul să vorbească singur si coerent, fara sa deviezi doar pentru obținerea unor rezultate frumoase",
+ "baseline": "0ff889a",
+ "changed_files": ["v11_fusion/worlds/gguftext.py (graph width = max(10, width of the candidate features): identical for the existing 10-feature data)", "v11_fusion/deep/look_feats.py (new)", "v11_fusion/deep/look_live.py (new)", "v11_fusion/deep/look_merge.py (new)", "v11_fusion/gguf_prep/freerun_look.py (new opt-in copy of freerun2.py, LOOK=1)", "v11_fusion/deep/README_DEEP.md (section 6)", "v11_fusion/results_f/look/"],
+ "tests": ["look_live.py self-check: cached reading = whole reading (max diff 1.5e-6)", "baseline brain without the look retrained and reproduced: 8/50 free-writing finals, as before"],
+ "result": "q next word 76.8 -> 78.3 %, shape p next word 25.5 -> 40.9 %, free-writing finals 8/50 -> 9/50"}

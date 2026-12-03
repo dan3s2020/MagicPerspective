@@ -56,7 +56,7 @@ class GTextMind:
     def graph(self):
         pc = self.D['pieces']; n = len(self.cand) + 1
         lab = [['gw/self', 'word:' + pc[self.selfw]]] + [['word:' + pc[c]] + (['gw/in-question'] if self.X[i, 6] > 0 else []) for i, c in enumerate(self.cand)]
-        o = int(os.environ.get('GW_XOFF', 0)); X = np.zeros((n, 10 + o), np.float32); X[1:, o:] = self.X
+        o = int(os.environ.get('GW_XOFF', 0)); X = np.zeros((n, max(10, self.X.shape[1]) + o), np.float32); X[1:, o:] = self.X
         s = np.r_[np.zeros(n - 1, np.int64), np.arange(1, n)]; d = np.r_[np.arange(1, n), np.zeros(n - 1, np.int64)]
         return dict(n=n, X=X, labels=lab, family=self.w.family, edges=(s, d), K=3)
 
@@ -107,7 +107,7 @@ class GTextMind2(GTextMind):
         pc = self.D['pieces']; nc = self.nc; n = self.N; ctx, q = self.ctx, self.q
         lab = [['gw/self', 'word:' + pc[self.selfw]]] + [['word:' + pc[c]] + (['gw/in-question'] if self.X[i, 6] > 0 else []) for i, c in enumerate(self.cand)]
         lab += [['word:' + pc[c], 'gw/ctx'] for c in ctx] + [['word:' + pc[c], 'gw/q'] for c in q]
-        o = int(os.environ.get('GW_XOFF', 0)); X = np.zeros((n, 10 + o), np.float32); X[1:1 + nc, o:] = self.X
+        o = int(os.environ.get('GW_XOFF', 0)); X = np.zeros((n, max(10, self.X.shape[1]) + o), np.float32); X[1:1 + nc, o:] = self.X
         for k, c in enumerate(ctx): X[1 + nc + k, o + 7] = 1.0 / (1 + k)
         for k, c in enumerate(q): X[1 + nc + len(ctx) + k, o + 6] = 1.0
         E = [(0, j) for j in range(1, n)]

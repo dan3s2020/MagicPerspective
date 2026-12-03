@@ -38,3 +38,17 @@ Concluzie măsurată: plafonul ~58 % nu vine din date, mărime sau formă. Înț
 | ultimele 2 straturi (traducător de la nivelul 22; 89 % acord cu Qwen pe cuvânt) | **10/30** | coerent („25 * 7 = 175 liters of milk a week. The answer is 175.”) |
 
 Organismul poate prelua ~8 % din corp păstrând textul coerent și 2/3 din răspunsuri; mai mult strică corectitudinea. **Scopul — organismul vorbește singur și coerent — NU a fost atins.**
+
+## 6. Privirea GGUF-ului ca simț al organismului V11 (ochi deschiși) — `look_feats.py`, `look_live.py`, `look_merge.py`, `gguf_prep/freerun_look.py`
+GGUF-ul doar citește. Pentru fiecare cuvânt candidat, organismul primește încă 5 cifre: cât din atenția capetelor de la adâncimea 16 cade pe acel cuvânt în text (media capetelor, maximul, capul 0) și pe ce a urmat după aparițiile lui anterioare (media, maximul). În scriere, privirea se citește pas cu pas cu un cache; diferența față de citirea întregului text e 1,5e-6. Același creier V11, aceleași 12 000 de lumi și aceeași sămânță 7, cu și fără privire (`results_f/look/`):
+
+| 100 de probleme noi, fiecare poziție | fără privire | cu privire |
+|---|---|---|
+| decizia `q` alege cuvântul următor | 76,8 % | **78,3 %** |
+| organul formei `p` pune cuvântul următor pe primul loc | 25,5 % | **40,9 %** |
+
+| scriere liberă, 50 de probleme noi, răspuns final corect | fără privire | cu privire |
+|---|---|---|
+| organismul singur, ochii deschiși | 8/50 | 9/50 |
+
+Când textul de până atunci e cel corect, numerele sunt deja văzute bine: ochii pun numărul corect primul în 90 % din cazuri, privirea capului 0 în 78 %. Scrisul singur rămâne la 8–9/50 din cauza abaterilor proprii, care se adună (Qwen singur: 44/100). Pasul următor e în Braivour, `research/transform_game` (2026-12-03): mutările care depind de context sunt descoperite de organismul original V17/V42 în jocuri de transformări, întâi cu tot spus (100 %), apoi singur (97,5 %).
