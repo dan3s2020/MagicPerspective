@@ -1,0 +1,79 @@
+{
+ "args": {
+  "episodes": 20000,
+  "ablate": "none",
+  "parallel": 16,
+  "exam": 2967,
+  "count": 16,
+  "start": "results/polymath-s7.npz",
+  "out": "results/one-none.json",
+  "save": "results/one-none.npz"
+ },
+ "numbers_exam_before": {
+  "plus": {
+   "n": 262,
+   "whole_answer_before_moving": 2,
+   "no_wall": 0,
+   "walls_per_exercise": 10.603
+  },
+  "minus": {
+   "n": 138,
+   "whole_answer_before_moving": 0,
+   "no_wall": 0,
+   "walls_per_exercise": 11.746
+  }
+ },
+ "numbers_exam": {
+  "plus": {
+   "n": 1941,
+   "whole_answer_before_moving": 21,
+   "no_wall": 82,
+   "walls_per_exercise": 4.846
+  },
+  "minus": {
+   "n": 1026,
+   "whole_answer_before_moving": 18,
+   "no_wall": 3,
+   "walls_per_exercise": 7.476
+  }
+ },
+ "old_worlds": {
+  "maze2d": {
+   "bce0": 0.562,
+   "solved": 1.0
+  },
+  "maze3d": {
+   "bce0": 0.167,
+   "solved": 1.0
+  },
+  "dynamic": {
+   "bce0": 0.521,
+   "solved": 1.0
+  },
+  "graph": {
+   "bce0": 0.201,
+   "solved": 0.812
+  },
+  "sat": {
+   "bce0": 0.245,
+   "solved": 1.0
+  },
+  "symbols": {
+   "bce0": 0.698,
+   "solved": 0.688
+  },
+  "car": {
+   "bce0": 0.084,
+   "solved": 0.5
+  },
+  "text": {
+   "bce0": 0.199,
+   "solved": 1.0
+  },
+  "voter": {
+   "bce0": 0.616,
+   "solved": 0.375
+  }
+ },
+ "seconds": 1848
+}

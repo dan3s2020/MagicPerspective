@@ -1,0 +1,25 @@
+{
+  "schema": "magicperspective.user-intent.change-contract.v1",
+  "regression_guard": "MP-REG-2026-11-06-001",
+  "contract_id": "2026-12-04-v11-one-numbers-claude",
+  "mode": "ISOLATED_OPT_IN_EXPERIMENT",
+  "source": {
+    "path": "chat 2026-12-04 (user to Claude)",
+    "exact_user_quote": "Ok ,fa-l să meargă ,și îmi demonstrezi cum contribuie fiecare bucățică de cod ca să învețe și sa rezolve labirinte ,jocuri de transformări 2d, și toate lumile care i s au dat copilului separat deși era interzis sa te separi de organismul original"
+  },
+  "original_baseline": {
+    "source_path": "v11/engine/portal.py, v11/engine/life.py, v11/results/polymath-s7.npz",
+    "algorithm": "V11 portal: one persistent label graph + one local rule, shape of the solution before the first move",
+    "reuse_without_substitution": true,
+    "preserve_user_definitions": true
+  },
+  "changed_code_paths": ["v11_one/ (new isolated copy; v11/ untouched)", "v11_one/worlds/numbers.py", "v11_one/worlds/__init__.py", "v11_one/grow_one.py", "v11_one/widen.py"],
+  "added_mechanisms": ["numbers world as small games in order", "widening the brain without loss", "balanced replay of old worlds"],
+  "additional_user_authorization_quote": "FACI TOTUL SA MEARGĂ CA UN SINGUR ORGANISM IMBUNATATIT SI FUNCȚIONAL",
+  "authorize_original_algorithm_replacement_quote": null,
+  "acceptance_tests": ["v11_one/grow_one.py (hidden exam: 2,967 pairs never lived)", "v11_one/widen.py (old-world shapes after widening)"],
+  "actual_observed_results": "see v11_one/README.md; CPU numpy, cloud container",
+  "limitations": ["numbers far below child v4", "some old-world shapes degraded", "other ablations, other worlds and V42 transformation games not yet done", "Full historical Verbatim is incomplete"],
+  "verification_status": "PARTIAL",
+  "full_verbatim_gate": "BLOCKED"
+}
