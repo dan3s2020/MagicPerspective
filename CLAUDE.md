@@ -1,5 +1,7 @@
 # CLAUDE.md — MagicPerspective user-first contribution rules
 
+> **⛔ 2026-12-04 10:25 USER DIRECTIVE — HIGHEST PRIORITY (AGI):** ./docs/2026-12-04_USER_DIRECTIVE_ANY_WORLD_SAME_ORGANISM_AGI.md — "nu e nimic rezolvat până când organismul nu funcționează la fel pentru orice lume întâmpină, fără organe auxiliare pentru fiecare lume în parte. Strict interzis." NOTHING is solved until the SAME MagicPerspective organism handles ANY world with the SAME mechanism. STRICTLY FORBIDDEN: per-world organs/code, leaving the MagicPerspective organism behind, adding an organ to solve a new world (allowed only if the organism uses it generally). Read it before any work or claim.
+
 This repository follows [AGENTS.md](./AGENTS.md), [VERBATIM_ROOT.md](./VERBATIM_ROOT.md), and the blocking [MP-REG-2026-11-06-001](./REGRESSION_USER_DIRECTIVE_2026-11-06.md) ([issue #25](https://github.com/dan3s2020/MagicPerspective/issues/25)). Read them BEFORE changing code.
 
 **NEVER impose assistant-selected definitions, architectural substitutes, latent models, dimension counts, encoders/decoders, token predictors or auxiliary SGD in place of the user's actual requested original maze-to-language mechanism.**

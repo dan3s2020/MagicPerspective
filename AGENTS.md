@@ -1,3 +1,5 @@
+> **⛔ 2026-12-04 10:25 USER DIRECTIVE — HIGHEST PRIORITY (AGI):** ./docs/2026-12-04_USER_DIRECTIVE_ANY_WORLD_SAME_ORGANISM_AGI.md — "nu e nimic rezolvat până când organismul nu funcționează la fel pentru orice lume întâmpină, fără organe auxiliare pentru fiecare lume în parte. Strict interzis." NOTHING is solved until the SAME MagicPerspective organism handles ANY world with the SAME mechanism. STRICTLY FORBIDDEN: per-world organs/code, leaving the MagicPerspective organism behind, adding an organ to solve a new world (allowed only if the organism uses it generally). Read it before any work or claim.
+
 # AGENTS.md — binding instructions for ALL automation, coding assistants and contributors
 
 **READ FIRST.** Repository: `dan3s2020/MagicPerspective`. This document is binding in this project and applies in the repository root and every nested directory, including V17 experiments and isolated agents.
