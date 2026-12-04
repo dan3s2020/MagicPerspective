@@ -1,0 +1,84 @@
+{
+  "base": "162584b465a0af934eab6a36fe33b7f80b6a8c43",
+  "geometrySource": "a262230757deb5aa78d98a5024ef4e46e33e6c66",
+  "trainingSource": "8859ccea4045a10642857fcd3b29ccb7afc11363",
+  "method": "native Geometry U, shared input/output circular positions and full learned role matrices, no Python Organ, no next-word examples",
+  "result": {
+    "eligible": 1876,
+    "candidates": 384,
+    "held": 96,
+    "counts": {
+      "letters": 384,
+      "forms": 379,
+      "grammar": 354,
+      "dictionary": 288
+    },
+    "results": [
+      {
+        "D": 32,
+        "arm": "meaningful",
+        "train": 42150,
+        "places": 2228,
+        "trainDictionary": {
+          "n": 288,
+          "coverage": 288,
+          "top1": 281,
+          "top10": 288,
+          "meanRank": 1.0243055555555556
+        },
+        "heldDictionary": {
+          "n": 96,
+          "coverage": 96,
+          "top1": 0,
+          "top10": 0,
+          "meanRank": 201.70833333333334
+        },
+        "relationObservations": 42150
+      },
+      {
+        "D": 32,
+        "arm": "scrambled",
+        "train": 42150,
+        "places": 2228,
+        "trainDictionary": {
+          "n": 288,
+          "coverage": 288,
+          "top1": 282,
+          "top10": 288,
+          "meanRank": 1.0208333333333333
+        },
+        "heldDictionary": {
+          "n": 96,
+          "coverage": 96,
+          "top1": 0,
+          "top10": 0,
+          "meanRank": 198.65625
+        },
+        "relationObservations": 42150
+      },
+      {
+        "D": 32,
+        "arm": "dictionary-only",
+        "train": 8640,
+        "places": 1048,
+        "trainDictionary": {
+          "n": 288,
+          "coverage": 288,
+          "top1": 281,
+          "top10": 288,
+          "meanRank": 1.0243055555555556
+        },
+        "heldDictionary": {
+          "n": 96,
+          "coverage": 93,
+          "top1": 0,
+          "top10": 1,
+          "meanRank": 207.86021505376345
+        },
+        "relationObservations": 8640
+      }
+    ]
+  },
+  "legacyParity": true,
+  "acceptance": "not universal; held-out dictionary target transfer must beat controls before production promotion; full Brain, mazes, transformations, and language not evaluated"
+}
