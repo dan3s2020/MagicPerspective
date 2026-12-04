@@ -1,0 +1,35 @@
+{
+  "schema": "magicperspective.user-intent.change-contract.v1",
+  "regression_guard": "MP-REG-2026-11-06-001",
+  "contract_id": "20261204-same-shape-native-fusion",
+  "mode": "DIRECT_IMPLEMENTATION",
+  "source": {
+    "path": "verbatim/2026-12-04-USER-ANY-WORLD-SAME-ORGANISM-AGI.md",
+    "exact_user_quote": "NU TREBUIA SA LUCRAȚI PE PIESE SEPARATE ! TOTUL TREBUIA SĂ FUNCTIONEZE ÎNTR-UN SINGUR\nORGANISM IMBUNATATIT ! DECI NU ADĂUGARE DE ORGANE AUXILIARE CI FUZIUNE",
+    "priority": "2026-12-04 10:25 highest priority, same raw-world mechanism"
+  },
+  "original_baseline": {
+    "source_path": "v17/transcend/torus-aether/worlds/exercise.mjs",
+    "source_commit": "162584b465a0af934eab6a36fe33b7f80b6a8c43",
+    "algorithm": "Discoverer.shape()/shapeGraph(): learned conductance, attraction propagation, ascending path, original temperature",
+    "reuse_without_substitution": true,
+    "preserve_user_definitions": true
+  },
+  "changed_code_paths": [
+    "v17/transcend/torus-aether/worlds/exercise.mjs",
+    "v17/transcend/torus-aether/worlds/test_same_shape_native.mjs"
+  ],
+  "added_mechanisms": [],
+  "additional_user_authorization_quote": null,
+  "authorize_original_algorithm_replacement_quote": null,
+  "acceptance_tests": [
+    "v17/transcend/torus-aether/worlds/test_same_shape_native.mjs"
+  ],
+  "actual_observed_results": "NOT_VERIFIED — implementation not yet started",
+  "limitations": [
+    "This change only merges the duplicated native shape propagation and path selection. Perception, learned topology, Brain lifecycle and all historical abilities remain OPEN.",
+    "Full historical Verbatim incomplete; no claim of AGI, language, or full fusion."
+  ],
+  "verification_status": "NOT_VERIFIED",
+  "full_verbatim_gate": "BLOCKED"
+}
