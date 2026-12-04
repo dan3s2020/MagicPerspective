@@ -1,0 +1,19 @@
+{
+  "baseline": "162584b465a0af934eab6a36fe33b7f80b6a8c43",
+  "baselineBlob": "7d2f8c4b536af00b7b66ad984c2b9c7bf563007e",
+  "worldBlob": "96877ee6537c9ceb34239fc20f85909d0e3237fd",
+  "results": {
+    "training": 96,
+    "frozenMaze": 576,
+    "graphParity": 192,
+    "graphTemperatureParity": 576,
+    "solvedOriginal": 192,
+    "solvedModified": 192,
+    "nonzeroTemp": 384,
+    "untrainedNoPlan": 1
+  },
+  "scope": "original exercise learning and planning; same graph represented in two ways, not a new domain; no full Brain, GGUF, checkpoint, CUDA or univ.py result verified",
+  "runtime": "connector JS runtime; only module imports/exports adapted for execution",
+  "worldSpecificCode": "No new domain-specific solver; existing grid adjacency conversion retained as input representation.",
+  "status": "NOT SOLVED"
+}

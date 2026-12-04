@@ -47,27 +47,19 @@ export class Discoverer {
   attract(kind) { return this.endIn[kind] / this.enter[kind]; }
   // ---- the shape of the solution: attraction spread over the exercise, climbed from itself ----
   shape(ret, n, me) {
-    const att = [0, 1, 2, 3].map(k => this.attract(k)), cond = [0, 1, 2, 3].map(k => this.conduct(k)), V = new Float64Array(n * n);
-    let any = false; for (let i = 0; i < n * n; i++) if (att[ret[i]] > .2 && i !== me) { V[i] = att[ret[i]]; any = true; }
-    if (!any) return null;
-    for (let it = 0; it < 2 * n * n; it++) { let ch = false;
-      for (let i = 0; i < n * n; i++) { const k = ret[i]; if (att[k] > .2 && i !== me) continue; const c = i === me ? 1 : cond[k]; if (c < .5) continue;
-        let b = 0; for (let a = 0; a < 4; a++) { const j = nextStep(n, i, a); if (j >= 0 && V[j] > b) b = V[j]; } const v = .97 * c * b; if (v > V[i] + 1e-12) { V[i] = v; ch = true; } }
-      if (!ch) break; }
-    const path = []; let p = me; const seen = new Set([p]);
-    for (let k = 0; k < n * n; k++) { let best = -1, bv = V[p]; const up = []; for (let a = 0; a < 4; a++) { const j = nextStep(n, p, a); if (j >= 0 && !seen.has(j) && V[j] > V[p]) up.push([a, V[j]]); if (j >= 0 && !seen.has(j) && V[j] > bv) { bv = V[j]; best = a; } }
-      if (this.temp && up.length > 1) { let z = 0; const w = up.map(([a, v]) => { const q = Math.exp((v - bv) / (this.temp * .03 * bv + 1e-12)); z += q; return [a, q]; }); let r = this.r.next() * z; for (const [a, q] of w) { r -= q; if (r <= 0) { best = a; break; } } }   // alive: among ways that climb almost as well, it does not always take the same one
-      if (best < 0) break; path.push(best); p = nextStep(n, p, best); seen.add(p); if (att[ret[p]] > .2) break; }
-    return path.length ? path : null;
+    // Both representations use the same learned attraction, conductance, propagation and ascent.
+    const neighbors=Array.from({length:ret.length},(_,i)=>{
+      const edges=[];
+      for(let a=0;a<4;a++){const j=nextStep(n,i,a);if(j>=0)edges.push({to:j,action:a});}
+      return edges;
+    });
+    return this._shape(ret,neighbors,me);
   }
-  // EXACT ORIGINAL SHAPE OPERATOR, lifted from the n*n retina to any
-  // OBSERVED state-transition topology. No next-byte predictor is substituted.
-  // The retina's 4 learned kinds (conductance/attraction) and the same value
-  // propagation, ascent rule and .97 discount are retained without alteration
-  // to shape(). A graph node may be an entire textual state in 5D, not a grid.
-  // geometryWeight=0 is the strictly parity-preserving default; optional
-  // geometric tie-breaking requires separate causal ablation and heldout proof.
-  shapeGraph(kinds, neighbors, me, {geometry=null, geometryWeight=0, edgePreference=null, details=false}={}) {
+  shapeGraph(kinds, neighbors, me, options={}) {
+    return this._shape(kinds,neighbors,me,options);
+  }
+  // ONE native shape operator, not a second solver.
+  _shape(kinds, neighbors, me, {geometry=null, geometryWeight=0, edgePreference=null, details=false}={}) {
     if(!Array.isArray(kinds)||!Array.isArray(neighbors)||kinds.length!==neighbors.length||
        !Number.isInteger(me)||me<0||me>=kinds.length||
        kinds.some(k=>!Number.isInteger(k)||k<0||k>3))
@@ -145,17 +137,21 @@ export class Discoverer {
           if(!Number.isFinite(bonus)||Math.abs(bonus)>1)throw Error("Shared path preference must be finite and bounded");
           score+=bonus;
         }
-        options.push({to:j,value:V[j],score,action:edge.action??null});
+        options.push({to:j,value:V[j],score,action:edge.action??null,edge});
         // For geometryWeight=0, identical >= strict and first-action ordering
         // to the ORIGINAL Discoverer.shape() retina's [up,right,down,left].
-        if(score>bestScore+1e-15){
+        if(score>bestScore){
           bestScore=score;bv=V[j];best=edge;
         }
+      }
+      if(this.temp && options.length>1 && best){
+        let z=0; const w=options.map(o=>{const q=Math.exp((o.score-bestScore)/(this.temp*.03*bv+1e-12));z+=q;return [o,q];});
+        let r=this.r.next()*z; for(const [o,q] of w){r-=q;if(r<=0){best=o.edge;break;}}
       }
       if(!best)break;
       const next=best.to;
       path.push({from:p,to:next,action:best.action??null,value:V[next],
-        options:details?options:undefined});
+        options:details?options.map(({edge,...o})=>o):undefined});
       p=next;visited.add(p);
       if(att[kinds[p]]>.2)break;
     }

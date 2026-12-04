@@ -25,11 +25,21 @@
   "acceptance_tests": [
     "v17/transcend/torus-aether/worlds/test_same_shape_native.mjs"
   ],
-  "actual_observed_results": "NOT_VERIFIED — implementation not yet started",
+  "actual_observed_results": {
+    "training": 96,
+    "frozenMaze": 576,
+    "graphParity": 192,
+    "graphTemperatureParity": 576,
+    "solvedOriginal": 192,
+    "solvedModified": 192,
+    "nonzeroTemp": 384,
+    "untrainedNoPlan": 1
+  },
   "limitations": [
     "This change only merges the duplicated native shape propagation and path selection. Perception, learned topology, Brain lifecycle and all historical abilities remain OPEN.",
-    "Full historical Verbatim incomplete; no claim of AGI, language, or full fusion."
+    "Full historical Verbatim incomplete; no claim of AGI, language, or full fusion.",
+    "Graph mode previously lacked temperature; this patch intentionally uses native stochastic ascent for both representations. Strict score comparison replaces graph epsilon tolerance; deterministic details parity measured on original maze graphs only. Full graph caller regression and Node CLI reproduction not executed."
   ],
-  "verification_status": "NOT_VERIFIED",
+  "verification_status": "PARTIAL — actual original Discoverer source executed in connector JS runtime; no full Brain or novel world test",
   "full_verbatim_gate": "BLOCKED"
 }
